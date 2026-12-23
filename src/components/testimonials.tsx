@@ -15,7 +15,7 @@ export function Testimonials() {
           <figure key={person.name} className="flex min-w-0 flex-col gap-5">
             <figcaption className="flex items-center gap-3">
               <PersonPhoto person={person} className="size-14 rounded-xl" />
-              <span className="min-w-0 flex-1">
+              <span className="min-w-0 flex-1 wrap-anywhere">
                 <span className="block font-heading text-lg leading-tight font-semibold">
                   {person.name}
                 </span>

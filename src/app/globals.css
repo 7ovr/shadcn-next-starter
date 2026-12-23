@@ -197,6 +197,18 @@ header {
   [data-slot="input-group"] {
     min-height: 44px;
   }
+
+  [data-slot="input-group-control"] {
+    min-height: 42px;
+  }
+}
+
+/* A phone or tablet zooms the page when a focused field has smaller text than this. */
+@media (pointer: coarse) {
+  input,
+  textarea {
+    font-size: 1rem;
+  }
 }
 
 @media (pointer: fine) {

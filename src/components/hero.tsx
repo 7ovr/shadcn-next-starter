@@ -46,7 +46,7 @@ export function Hero() {
         {/* No fade on the headline: it is the largest paint, and a transparent element is skipped for it. */}
         <h1
           id="hero-title"
-          className="mt-6 animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
+          className="-mx-2 mt-6 animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
         >
           {before}
           <span className="relative inline-block text-primary">

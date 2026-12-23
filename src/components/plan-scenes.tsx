@@ -69,7 +69,7 @@ export function HouseScene() {
                 index !== 1 && 'ml-2.5',
               )}
             >
-              <Flag className="size-3.5 rounded-full" />
+              <Flag className="size-3.5 shrink-0 rounded-full" />
               {name}
             </span>
           ))}

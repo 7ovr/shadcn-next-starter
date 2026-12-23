@@ -49,7 +49,7 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col-reverse items-start justify-between gap-4 border-t py-6 sm:flex-row sm:items-center">
           <p className="text-sm text-muted-foreground">{footer.legal}</p>
-          <div className="flex items-center gap-1 text-muted-foreground">
+          <div className="flex flex-wrap items-center gap-1 text-muted-foreground">
             {SOCIAL.map(({ name, href, Mark }) => (
               <ButtonLink
                 key={name}
@@ -61,7 +61,7 @@ export function SiteFooter() {
                 <Mark />
               </ButtonLink>
             ))}
-            <span className="ml-2 text-foreground">
+            <span className="text-foreground sm:ml-2">
               <FooterThemeToggle />
             </span>
           </div>

@@ -38,8 +38,12 @@ export function PricingPlans({
               onValueChange={(next) => setBilling(next === 'monthly' ? 'monthly' : 'yearly')}
             >
               <TabsList aria-label="Billing Period">
-                <TabsTrigger value="monthly">Monthly</TabsTrigger>
-                <TabsTrigger value="yearly">Yearly</TabsTrigger>
+                <TabsTrigger value="monthly">
+                  <span className="px-2">Monthly</span>
+                </TabsTrigger>
+                <TabsTrigger value="yearly">
+                  <span className="px-2">Yearly</span>
+                </TabsTrigger>
               </TabsList>
             </Tabs>
             <Status tone="success" className="font-semibold">
