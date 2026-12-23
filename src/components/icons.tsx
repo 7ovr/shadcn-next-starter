@@ -4,19 +4,19 @@ type IconProps = SVGProps<SVGSVGElement>
 
 export type BrandMark = ComponentType<IconProps>
 
+// Three sheets for the three things Malham keeps together: built, approved and paid.
 const LOGO = (
   <>
-    <rect x="3.5" y="3.5" width="7" height="7" transform="rotate(-6 7 7)" />
-    <rect x="3.5" y="13.5" width="7" height="7" transform="rotate(5 7 17)" />
-    <rect x="13.5" y="13.5" width="7" height="7" transform="rotate(-4 17 17)" />
-    <rect x="13.5" y="3.5" width="7" height="7" transform="rotate(15 17 7)" />
+    <path d="M12 2.5 21.5 7.8 12 13.1 2.5 7.8z" fill="#8B5CF6" />
+    <path d="M4.8 11.2 12 15.2l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" fill="#EC4899" />
+    <path d="M4.8 15.9 12 19.9l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" fill="#FB923C" />
   </>
 )
 
-// The product's own mark in the current text colour, beside its name; replace the shapes in LOGO with yours.
+// The product's own mark, beside its name; replace the shapes in LOGO with yours.
 export function LogoMark(props: IconProps) {
   return (
-    <svg viewBox="2 2 20 20" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+    <svg viewBox="2 2 20 20" aria-hidden="true" focusable="false" {...props}>
       {LOGO}
     </svg>
   )
@@ -27,9 +27,7 @@ export function MalhamMark(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...props}>
       <rect width="24" height="24" className="fill-foreground" />
-      <g className="fill-background" transform="translate(3.6 3.6) scale(.7)">
-        {LOGO}
-      </g>
+      <g transform="translate(4.2 3.9) scale(.65)">{LOGO}</g>
     </svg>
   )
 }
@@ -56,8 +54,8 @@ export function WylamLogo(props: IconProps) {
 export function WylamMark(props: IconProps) {
   return (
     <CompanyMark {...props}>
-      <rect width="40" height="40" fill="#E4572E" />
-      <g fill="#FFFFFF" transform="translate(7 7) scale(.65)">
+      <rect width="40" height="40" className="fill-foreground" />
+      <g className="fill-background" transform="translate(7 7) scale(.65)">
         {WYLAM}
       </g>
     </CompanyMark>
@@ -100,8 +98,8 @@ export function OvinghamLogo(props: IconProps) {
 export function ByrnessMark(props: IconProps) {
   return (
     <CompanyMark {...props}>
-      <rect width="40" height="40" fill="#2F5D3A" />
-      <g fill="#FFFFFF" transform="translate(7.5 7) scale(.63)">
+      <rect width="40" height="40" className="fill-foreground" />
+      <g className="fill-background" transform="translate(7.5 7) scale(.63)">
         <path d="M20 5a13 13 0 0 0-13 13v17h26V18A13 13 0 0 0 20 5zm0 7a6.5 6.5 0 0 1 6.5 6.5V35h-13V18.5A6.5 6.5 0 0 1 20 12z" />
         <path d="M17.5 24.5a2.5 2.5 0 0 1 5 0V35h-5z" />
       </g>

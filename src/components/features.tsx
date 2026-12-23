@@ -25,7 +25,7 @@ export function Features() {
       <SectionHeading
         sectionId="features"
         eyebrow={
-          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0 text-foreground" />}>
+          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0" />}>
             {features.eyebrow}
           </SectionEyebrow>
         }

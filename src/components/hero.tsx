@@ -1,5 +1,6 @@
 import { ChevronRightIcon } from 'lucide-react'
 
+import { HeroScene } from '@/components/hero-scene'
 import {
   AlnmouthLogo,
   AmbleLogo,
@@ -35,13 +36,13 @@ export function Hero() {
       aria-labelledby="hero-title"
       className="px-4 pt-16 pb-12 text-pretty sm:px-6 sm:pt-24 sm:pb-16"
     >
-      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
+      <div className="relative mx-auto flex max-w-6xl flex-col items-center text-center">
         <div className="animate-rise-fade motion-reduce:animate-none">
           <SiteLink
             href={hero.release.href}
             className="gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            <LogoMark className="size-4 shrink-0 text-foreground" />
+            <LogoMark className="size-4 shrink-0" />
             <span>{richText(hero.release.text)}</span>
             <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
           </SiteLink>
@@ -50,7 +51,7 @@ export function Hero() {
         {/* No fade on the headline: it is the largest paint, and a transparent element is skipped for it. */}
         <h1
           id="hero-title"
-          className="-mx-2 mt-6 animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
+          className="-mx-2 mt-6 max-w-4xl animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
         >
           {before}
           <span className="relative inline-block scene-ink">
@@ -67,7 +68,9 @@ export function Hero() {
           <SectionActions prominent primary={hero.primaryAction} secondary={hero.secondaryAction} />
         </div>
 
-        <div className="mt-16 w-full border-t sm:mt-20">
+        <HeroScene />
+
+        <div className="mt-12 w-full max-w-4xl border-t sm:mt-20">
           <p className="mt-8 text-sm text-muted-foreground">{richText(hero.proof)}</p>
           <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
             {CUSTOMERS.map(({ name, Mark, className }) => (

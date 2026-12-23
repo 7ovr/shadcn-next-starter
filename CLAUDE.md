@@ -43,7 +43,7 @@ How to write code in this repository: conventions, patterns and constraints. Set
 - **Headers come from `responseHeaders`** in `src/lib/headers.ts`, which `next.config.ts` sends on every route: the security headers, a static CSP and, off production, `X-Robots-Tag`. Never a nonce CSP, because a nonce makes every page dynamic. The file imports nothing, since the config loader only resolves the `@/` alias in `next.config.ts` itself.
 - `export const dynamic = 'error'` in the root layout makes a Request-time API anywhere fail the build, so every route stays prerendered.
 - **Structured data is built from the content.** `src/lib/structured-data.ts` holds Organization, WebSite, SoftwareApplication with the plans' prices, and FAQPage, and FAQPage reads the same items the FAQ renders. Render it with `JsonLd` from `src/components/json-ld.tsx`, which escapes `<` so no string can close the tag. The FAQ section renders its own FAQPage, so the markup goes wherever the questions go.
-- Malham wears the 7Ovr logo, drawn once as `LOGO` in `src/components/icons.tsx`. The icons come from the same mark: `src/app/icon.svg`, `apple-icon.png` and `favicon.ico`. The brand images that JSON-LD, the manifest and the Open Graph image use sit in `public/brand/`.
+- Malham's mark, three stacked sheets in violet, pink and orange, is drawn once as `LOGO` in `src/components/icons.tsx`. The icons come from the same mark: `src/app/icon.svg`, `apple-icon.png` and `favicon.ico`. The brand images that JSON-LD, the manifest and the Open Graph image use sit in `public/brand/`.
 - `src/lib/og.tsx` draws the Open Graph image at build time. Satori reads no CSS variables, so `src/lib/theme-tokens.ts` turns the light theme's tokens in `src/app/globals.css` into hex, and a preset restyles the card with the page. Its typeface is the `FONT` constant there. `.oxlintrc.json` exempts the file from `no-inline-styles` and `no-raw-colors`.
 
 ### Server first
@@ -58,6 +58,7 @@ How to write code in this repository: conventions, patterns and constraints. Set
 - **Motion never gates content.** Entrances and scroll reveals are CSS only (`animate-rise`, `animate-rise-fade` and `reveal` in `src/app/globals.css`), so the server HTML, the first client render and a page without JavaScript all match. Never start content at `opacity: 0` from JavaScript, and never branch rendered output on the reduced-motion setting.
 - **Nothing loops.** The page only moves once, or because someone scrolled or clicked; a Playwright check fails on an endless animation.
 - The headline uses `animate-rise`, which moves without fading, because the largest paint skips transparent elements.
+- `drift-<number>` floats the hero's cards up as the first screen scrolls away. It is tied to the scroll, so it never loops.
 - Put `motion-reduce:animate-none` beside every animation class. `reveal` needs nothing extra: it only runs where scroll timelines exist and motion is not reduced.
 - `reveal` only moves content into place and never fades it, so a heading that straddles the fold is never left half transparent. Keep it off the first screen anyway, where it would start mid-move.
 - **Keep `filter` and `blur()` out of scroll animations.** The browser repaints them on every frame instead of compositing them; only the hero entrance, which runs once, blurs into place.

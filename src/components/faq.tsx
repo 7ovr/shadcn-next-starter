@@ -14,7 +14,7 @@ export function Faq() {
         align="center"
         sectionId="faq"
         eyebrow={
-          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0 text-foreground" />}>
+          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0" />}>
             {faq.eyebrow}
           </SectionEyebrow>
         }

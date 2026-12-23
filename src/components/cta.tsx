@@ -13,7 +13,7 @@ export function Cta() {
     >
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border bg-card p-2 text-card-foreground md:grid-cols-2">
         <div className="flex flex-col justify-center gap-5 px-5 py-8 sm:px-10 sm:py-14">
-          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0 text-foreground" />}>
+          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0" />}>
             {cta.eyebrow}
           </SectionEyebrow>
           <SectionTitle sectionId="start">

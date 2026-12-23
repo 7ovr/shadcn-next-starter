@@ -282,6 +282,25 @@ header {
   }
 }
 
+@keyframes scroll-drift {
+  to {
+    transform: translateY(var(--drift));
+  }
+}
+
+/* Floats up by its own distance as the first screen scrolls away; the number is on the spacing scale. */
+@utility drift-* {
+  --drift: calc(var(--spacing) * --value(integer) * -1);
+
+  @media (prefers-reduced-motion: no-preference) {
+    @supports (animation-timeline: scroll()) {
+      animation: scroll-drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
+  }
+}
+
 /* Drawings: every shade is mixed from the preset's own tokens, so they follow it into both themes. */
 
 /* The soft light behind a drawing. */
