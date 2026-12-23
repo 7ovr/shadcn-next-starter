@@ -93,6 +93,23 @@ export function ByrnessMark(props: IconProps) {
   )
 }
 
+// The gold contact of a bank card.
+export function CardChip(props: IconProps) {
+  const id = useId()
+  return (
+    <svg viewBox="0 0 18 14" aria-hidden="true" focusable="false" {...props}>
+      <defs>
+        <linearGradient id={id} x1="0" y1="0" x2="1" y2="1">
+          <stop stopColor="#FCD34D" />
+          <stop offset="1" stopColor="#B45309" />
+        </linearGradient>
+      </defs>
+      <rect width="18" height="14" rx="3.5" fill={`url(#${id})`} />
+      <path d="M0 5h6v4H0M18 5h-6v4h6" fill="none" stroke="#92400E" strokeOpacity=".45" />
+    </svg>
+  )
+}
+
 export function SlackMark(props: IconProps) {
   return (
     <svg viewBox="0 0 2447.6 2452.5" aria-hidden="true" focusable="false" {...props}>

@@ -1,121 +1,165 @@
-import { CircleCheckIcon } from 'lucide-react'
+import { NfcIcon } from 'lucide-react'
 
-import { ByrnessMark, WylamMark } from '@/components/icons'
+import { CardChip } from '@/components/icons'
 import { PersonPhoto } from '@/components/person-photo'
-import { SceneCard } from '@/components/scene'
-import { Status } from '@/components/status'
+import { ApprovedSeal } from '@/components/status'
 import { people } from '@/content/people'
 import { cn } from '@/lib/utils'
 
-// Built, approved, reviewed and paid: four cards around the headline, two of them under the buttons on a narrow screen.
+// Small objects from one project around the headline; a narrow screen keeps the signed page, the invoice and the card.
 export function HeroScene() {
   return (
     <div
       aria-hidden="true"
       data-nosnippet
-      className="pointer-events-none relative mt-10 h-40 w-full max-w-84 text-left text-sm text-card-foreground lining-nums xl:absolute xl:inset-0 xl:mt-0 xl:h-auto xl:w-auto xl:max-w-none"
+      className="pointer-events-none relative mt-10 h-32 w-full max-w-84 text-left text-sm text-card-foreground lining-nums xl:absolute xl:inset-0 xl:mt-0 xl:h-auto xl:w-auto xl:max-w-none"
     >
-      <Floating
-        className="top-0 left-0 drift-12 xl:top-2 xl:left-2"
-        cardClassName="w-44 -rotate-4 p-4 xl:w-54"
-      >
-        <div className="flex items-center gap-2.5">
-          <WylamMark className="size-8 shrink-0 rounded-lg" />
-          <div className="leading-tight">
-            <p className="font-heading font-semibold">Booking Site</p>
-            <p className="text-xs text-muted-foreground">Milestone 2 of 3</p>
-          </div>
-        </div>
-        <div className="mt-4 flex gap-1">
-          <span className="h-1.5 flex-1 rounded-full bg-primary" />
-          <span className="h-1.5 flex-1 rounded-full bg-primary" />
-          <span className="h-1.5 flex-1 rounded-full bg-primary/15" />
-        </div>
-        <div className="mt-3 flex items-center gap-2 text-xs font-medium">
-          <PersonPhoto person={people.milan} className="size-6 rounded-full" />
-          Milan Is Building
+      <Floating className="-top-1 left-30 drift-12 max-xl:hidden" tilt="-rotate-9">
+        <Board />
+      </Floating>
+      <Floating className="top-37 left-5 drift-28 max-xl:hidden" tilt="-rotate-3">
+        <div className="relative w-fit">
+          <PersonPhoto person={people.milan} className="size-14 rounded-full scene-paper p-1" />
+          <ApprovedSeal className="absolute -right-1 -bottom-1" />
         </div>
       </Floating>
-
-      <Floating
-        className="left-10 drift-28 max-xl:hidden xl:top-68"
-        cardClassName="w-56 rotate-3 p-4"
-      >
-        <p className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
-          <ByrnessMark className="size-5 rounded-md" />
-          Change Request
-        </p>
-        <p className="mt-2 font-heading text-base font-semibold tracking-tight">
-          Late Checkout Option
-        </p>
-        <div className="mt-3 flex items-center justify-between border-t pt-3">
-          <span className="font-semibold tabular-nums">$540</span>
-          <Status
-            soft
-            tone="success"
-            className="items-center gap-1 rounded-4xl px-2.5 py-1 text-xs font-semibold"
-          >
-            <CircleCheckIcon className="size-3.5" />
-            Approved
-          </Status>
-        </div>
+      <Floating className="top-1 left-3 drift-16 xl:top-68 xl:left-26" tilt="-rotate-6 xl:rotate-7">
+        <SignedPage />
       </Floating>
-
-      <Floating
-        className="right-10 drift-20 max-xl:hidden xl:top-0"
-        cardClassName="w-52 rotate-4 p-2"
-      >
-        <Status soft edge tone="info" className="w-full flex-col rounded-lg px-3 py-2.5">
-          <span className="font-semibold">Client Review</span>
-          <span className="mt-0.5 text-xs text-card-foreground tabular-nums">
-            10:00 to 11:45 AM
-          </span>
-          <span className="mt-3 flex -space-x-2">
-            {[people.grace, people.milan, people.signe].map((person) => (
-              <PersonPhoto
-                key={person.name}
-                person={person}
-                className="size-8 rounded-full ring-2 ring-card"
-              />
-            ))}
-          </span>
-        </Status>
+      <Floating className="-top-2 right-32 drift-20 max-xl:hidden" tilt="rotate-8">
+        <CalendarPage />
       </Floating>
-
       <Floating
-        className="top-6 right-0 drift-16 xl:top-64 xl:right-0"
-        cardClassName="w-37 rotate-4 p-4 xl:w-54 xl:-rotate-3"
+        className="top-0 left-1/2 z-10 drift-12 max-xl:-translate-x-1/2 xl:top-29 xl:right-4 xl:left-auto"
+        tilt="rotate-3 xl:rotate-9"
       >
-        <p className="text-xs text-muted-foreground">Invoice 041</p>
-        <p className="mt-1 font-heading text-xl font-semibold tracking-tight tabular-nums xl:text-2xl">
-          $1,200.00
-        </p>
-        <div className="mt-3 border-t pt-3">
-          <Status tone="success" className="items-center gap-1.5 text-xs font-semibold">
-            <CircleCheckIcon className="size-4" />
-            Paid January 14
-          </Status>
-        </div>
+        <PaidInvoice />
+      </Floating>
+      <Floating
+        className="top-8 right-0 drift-24 xl:top-76 xl:right-28"
+        tilt="rotate-6 xl:-rotate-8"
+      >
+        <BankCard />
       </Floating>
     </div>
   )
 }
 
-// The outer box drifts with the scroll and the card inside it rises in once, so the two moves never fight.
+// The outer box drifts with the scroll and the object inside it rises in once, so the two moves never fight.
 function Floating({
   className,
-  cardClassName,
+  tilt,
   children,
 }: {
   className: string
-  cardClassName: string
+  tilt: string
   children: React.ReactNode
 }) {
   return (
     <div className={cn('absolute', className)}>
       <div className="animate-rise-fade delay-300 motion-reduce:animate-none">
-        <SceneCard className={cardClassName}>{children}</SceneCard>
+        <div className={tilt}>{children}</div>
       </div>
+    </div>
+  )
+}
+
+function Board() {
+  return (
+    <div className="grid h-20.5 w-28 grid-cols-3 gap-1.5 rounded-2xl scene-paper p-2.5">
+      <div className="space-y-1.5">
+        <Note className="h-6.5" />
+        <Note className="h-4" />
+      </div>
+      <div className="space-y-1.5">
+        <Note className="h-4" />
+        <div className="h-6 rounded-md scene-solid" />
+      </div>
+      <Note className="h-8.5" />
+    </div>
+  )
+}
+
+function Note({ className }: { className: string }) {
+  return <div className={cn('rounded-md bg-foreground/10', className)} />
+}
+
+function Line({ className }: { className?: string }) {
+  return <div className={cn('h-0.75 rounded-full bg-foreground/15', className)} />
+}
+
+function SignedPage() {
+  return (
+    <div className="relative h-27 w-22 space-y-1.75 rounded-xl scene-paper p-3">
+      <div className="h-1 w-1/2 rounded-full bg-foreground" />
+      <Line />
+      <Line className="w-7/8" />
+      <Line className="w-2/3" />
+      <svg
+        viewBox="0 0 62 30"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        className="mt-2.5 w-full"
+      >
+        <path d="M2 21C9 4 15 2 14 10S7 27 12 22 20 9 22 12s-4 10 0 9 6-9 8-8-2 8 2 7 5-6 8-6 1 6 5 5 8-4 15-6" />
+      </svg>
+      <ApprovedSeal className="absolute -right-2 -bottom-2" />
+    </div>
+  )
+}
+
+function CalendarPage() {
+  return (
+    <div className="h-20.5 w-19 overflow-hidden rounded-2xl scene-paper text-center">
+      <p className="bg-primary text-xs leading-5.5 font-semibold tracking-widest text-primary-foreground uppercase">
+        Jan
+      </p>
+      <p className="font-heading text-4xl leading-14 font-semibold tracking-tighter">14</p>
+    </div>
+  )
+}
+
+// 92 by 118 with rounded shoulders; every tooth of the torn edge is 10 wide.
+const TORN = `M1 11Q1 1 11 1H81Q91 1 91 11V113${Array.from(
+  { length: 9 },
+  (_, tooth) => `L${86 - tooth * 10} 117L${81 - tooth * 10} 113`,
+).join('')}Z`
+
+function PaidInvoice() {
+  return (
+    <div className="relative h-29.5 w-23 scene-drop">
+      <svg
+        viewBox="0 0 92 118"
+        className="absolute inset-0 size-full fill-card stroke-foreground/15"
+      >
+        <path d={TORN} />
+      </svg>
+      <div className="relative space-y-1.75 p-3">
+        <p className="text-xs leading-4 font-medium whitespace-nowrap text-muted-foreground">
+          Invoice 041
+        </p>
+        <Line />
+        <Line className="w-3/4" />
+        <Line className="w-7/8" />
+        <p className="border-t border-dashed pt-2 font-heading text-lg leading-5 font-semibold tracking-tight">
+          $1,200
+        </p>
+      </div>
+      <ApprovedSeal className="absolute -top-2 -right-2" />
+    </div>
+  )
+}
+
+function BankCard() {
+  return (
+    <div className="flex h-18 w-28 flex-col justify-between rounded-xl scene-solid px-3 py-2.5">
+      <div className="flex items-center justify-between">
+        <CardChip className="h-3.5 w-4.5" />
+        <NfcIcon className="size-4" />
+      </div>
+      <p className="text-xs leading-none tracking-wider opacity-80">•••• 4021</p>
     </div>
   )
 }

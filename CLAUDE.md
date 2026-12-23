@@ -58,7 +58,7 @@ How to write code in this repository: conventions, patterns and constraints. Set
 - **Motion never gates content.** Entrances and scroll reveals are CSS only (`animate-rise`, `animate-rise-fade` and `reveal` in `src/app/globals.css`), so the server HTML, the first client render and a page without JavaScript all match. Never start content at `opacity: 0` from JavaScript, and never branch rendered output on the reduced-motion setting.
 - **Nothing loops.** The page only moves once, or because someone scrolled or clicked; a Playwright check fails on an endless animation.
 - The headline uses `animate-rise`, which moves without fading, because the largest paint skips transparent elements.
-- `drift-<number>` floats the hero's cards up as the first screen scrolls away. It is tied to the scroll, so it never loops.
+- `drift-<number>` floats the hero's objects up as the first screen scrolls away. It is tied to the scroll, so it never loops.
 - Put `motion-reduce:animate-none` beside every animation class. `reveal` needs nothing extra: it only runs where scroll timelines exist and motion is not reduced.
 - `reveal` only moves content into place and never fades it, so a heading that straddles the fold is never left half transparent. Keep it off the first screen anyway, where it would start mid-move.
 - **Keep `filter` and `blur()` out of scroll animations.** The browser repaints them on every frame instead of compositing them; only the hero entrance, which runs once, blurs into place.

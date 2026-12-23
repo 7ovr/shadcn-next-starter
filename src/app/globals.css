@@ -352,6 +352,49 @@ header {
   }
 }
 
+/* A small object with weight: a lit top, a hairline edge and a soft shadow far below it. */
+@utility scene-paper {
+  background-color: var(--color-card);
+  background-image: linear-gradient(
+    transparent,
+    color-mix(in oklab, var(--color-foreground) 5%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-foreground) 7%, transparent),
+    0 4px 8px -2px color-mix(in oklab, var(--color-foreground) 7%, transparent),
+    0 14px 24px -8px color-mix(in oklab, var(--color-foreground) 14%, transparent);
+
+  @variant dark {
+    background-image: linear-gradient(
+      color-mix(in oklab, var(--color-foreground) 12%, transparent),
+      transparent
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--color-foreground) 10%, transparent),
+      0 14px 28px -8px var(--color-background);
+  }
+}
+
+/* The same object in the primary colour. */
+@utility scene-solid {
+  color: var(--color-primary-foreground);
+  background-color: var(--color-primary);
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--color-primary-foreground) 16%, transparent),
+    transparent
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-primary-foreground) 28%, transparent),
+    0 12px 22px -8px color-mix(in oklab, var(--color-primary) 45%, transparent);
+
+  @variant dark {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-primary-foreground) 10%, transparent),
+      0 12px 22px -8px var(--color-background);
+  }
+}
+
 /* The middle of a drawing that other things connect to. */
 @utility scene-hub {
   box-shadow:

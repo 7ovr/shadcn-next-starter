@@ -34,7 +34,7 @@ A finished landing page for Malham, a made-up product. Clone it, change the word
 
 <br />
 
-<img src=".github/assets/home-dark.png" alt="The home page of Malham, the made-up product: the headline between floating project cards, two buttons and a row of customer logos" />
+<img src=".github/assets/home-dark.png" alt="The home page of Malham, the made-up product: the headline between small floating objects from a project, two buttons and a row of customer logos" />
 
 ## Why this starter
 

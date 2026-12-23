@@ -1,3 +1,5 @@
+import { CheckIcon } from 'lucide-react'
+
 import { cn } from '@/lib/utils'
 
 export type Tone = 'success' | 'info' | 'warning'
@@ -34,5 +36,19 @@ export function Status({
       className={cn('inline-flex', TEXT[tone], soft && SOFT[tone], edge && EDGE[tone], className)}
       {...props}
     />
+  )
+}
+
+// The green seal of something the client said yes to.
+export function ApprovedSeal({ className }: { className?: string }) {
+  return (
+    <span
+      className={cn(
+        'grid size-6.5 place-items-center rounded-full bg-linear-to-b from-emerald-500 to-emerald-700 text-white shadow-md inset-shadow-2xs inset-shadow-white/40',
+        className,
+      )}
+    >
+      <CheckIcon className="size-4 stroke-3" />
+    </span>
   )
 }
