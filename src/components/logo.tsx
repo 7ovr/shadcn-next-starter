@@ -1,11 +1,11 @@
 import { HomeLink } from '@/components/home-link'
-import { MalhamMark } from '@/components/icons'
+import { LogoMark } from '@/components/icons'
 import { siteConfig } from '@/config/site'
 
 export function Logo() {
   return (
     <span translate="no" className="flex items-center gap-2.5 text-foreground">
-      <MalhamMark className="size-7 shrink-0 rounded-lg" />
+      <LogoMark className="size-6 shrink-0" />
       <span className="font-heading text-lg font-semibold tracking-tight">{siteConfig.name}</span>
     </span>
   )

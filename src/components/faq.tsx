@@ -1,5 +1,5 @@
 import { FaqTopics } from '@/components/faq-topics'
-import { MalhamMark } from '@/components/icons'
+import { LogoMark } from '@/components/icons'
 import { JsonLd } from '@/components/json-ld'
 import { Section, SectionEyebrow, SectionHeading } from '@/components/section'
 import { faq } from '@/content/faq'
@@ -14,7 +14,7 @@ export function Faq() {
         align="center"
         sectionId="faq"
         eyebrow={
-          <SectionEyebrow mark={<MalhamMark className="size-5 shrink-0 rounded-md" />}>
+          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0 text-foreground" />}>
             {faq.eyebrow}
           </SectionEyebrow>
         }

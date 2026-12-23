@@ -1,108 +1,111 @@
 import { type ComponentType, type SVGProps, useId } from 'react'
 
-type IconProps = Omit<SVGProps<SVGSVGElement>, 'from' | 'to'>
+type IconProps = SVGProps<SVGSVGElement>
 
 export type BrandMark = ComponentType<IconProps>
 
-// Every tile shares one frame, and useId keeps two gradients on one page from sharing an id.
-function Tile({ from, to, children, ...props }: IconProps & { from: string; to: string }) {
-  const id = useId()
+const LOGO = (
+  <>
+    <rect x="3.5" y="3.5" width="7" height="7" transform="rotate(-6 7 7)" />
+    <rect x="3.5" y="13.5" width="7" height="7" transform="rotate(5 7 17)" />
+    <rect x="13.5" y="13.5" width="7" height="7" transform="rotate(-4 17 17)" />
+    <rect x="13.5" y="3.5" width="7" height="7" transform="rotate(15 17 7)" />
+  </>
+)
+
+// The product's own mark in the current text colour, beside its name; replace the shapes in LOGO with yours.
+export function LogoMark(props: IconProps) {
   return (
-    <svg viewBox="0 0 40 40" aria-hidden="true" focusable="false" {...props}>
-      <defs>
-        <linearGradient id={id} x1="0" y1="0" x2="0" y2="1">
-          <stop offset="0" stopColor={from} />
-          <stop offset="1" stopColor={to} />
-        </linearGradient>
-      </defs>
-      <rect width="40" height="40" fill={`url(#${id})`} />
-      {children}
+    <svg viewBox="2 2 20 20" fill="currentColor" aria-hidden="true" focusable="false" {...props}>
+      {LOGO}
     </svg>
   )
 }
 
-// The product's own mark: two linked rings, the studio and its client.
+// The same mark on a tile, for drawings.
 export function MalhamMark(props: IconProps) {
   return (
-    <Tile from="#4A2A5C" to="#1E0F27" {...props}>
-      <g fill="none" stroke="#FFC857" strokeWidth="3">
-        <circle cx="16" cy="20" r="6.5" />
-        <circle cx="24" cy="20" r="6.5" />
+    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...props}>
+      <rect width="24" height="24" className="fill-foreground" />
+      <g className="fill-background" transform="translate(3.6 3.6) scale(.7)">
+        {LOGO}
       </g>
-    </Tile>
+    </svg>
   )
+}
+
+function CompanyMark(props: IconProps) {
+  return (
+    <svg
+      viewBox="0 0 40 40"
+      fill="currentColor"
+      fillRule="evenodd"
+      aria-hidden="true"
+      focusable="false"
+      {...props}
+    />
+  )
+}
+
+const WYLAM = <path d="M4 10h15.2l-7.6 21zM20.8 10H36l-7.6 21z" />
+
+export function WylamLogo(props: IconProps) {
+  return <CompanyMark {...props}>{WYLAM}</CompanyMark>
 }
 
 export function WylamMark(props: IconProps) {
   return (
-    <Tile from="#FFDCC7" to="#EE9B72" {...props}>
-      <path
-        fill="none"
-        stroke="#4A1F0C"
-        strokeWidth="3"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        d="M9 13l5 14 6-11 6 11 5-14"
-      />
-    </Tile>
+    <CompanyMark {...props}>
+      <rect width="40" height="40" fill="#E4572E" />
+      <g fill="#FFFFFF" transform="translate(7 7) scale(.65)">
+        {WYLAM}
+      </g>
+    </CompanyMark>
   )
 }
 
-export function AlnmouthMark(props: IconProps) {
+export function AlnmouthLogo(props: IconProps) {
   return (
-    <Tile from="#2E3350" to="#121526" {...props}>
-      <path fill="#FF9F5A" d="M20 9 30 27H10Z" />
-      <path
-        fill="none"
-        stroke="#8FB4FF"
-        strokeWidth="2.5"
-        strokeLinecap="round"
-        d="M9 31.5c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5 2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5"
-      />
-    </Tile>
+    <CompanyMark {...props}>
+      <path d="M20 5.5 35.5 34h-8a7.5 7.5 0 0 0-15 0h-8z" />
+    </CompanyMark>
   )
 }
 
-export function CrasterMark(props: IconProps) {
+export function CrasterLogo(props: IconProps) {
   return (
-    <Tile from="#DCE6F2" to="#8CA3BD" {...props}>
-      <path fill="#1B2A41" d="M7 31 17 16l5 7 4-5 7 13Z" />
-      <path fill="#1B2A41" d="M27 7.5l1.1 2.9 2.9 1.1-2.9 1.1L27 15.5l-1.1-2.9-2.9-1.1 2.9-1.1Z" />
-    </Tile>
+    <CompanyMark {...props}>
+      <path d="M31.5 12.3a14 14 0 1 0 0 15.4" fill="none" stroke="currentColor" strokeWidth="5" />
+      <circle cx="20" cy="20" r="5" />
+    </CompanyMark>
   )
 }
 
-export function AmbleMark(props: IconProps) {
+export function AmbleLogo(props: IconProps) {
   return (
-    <Tile from="#C8F2DE" to="#6CCBA2" {...props}>
-      <path
-        d="M9.5 28.5c5.5 0 5-6.5 10.5-6.5s4.5-7.5 10-7.5"
-        fill="none"
-        stroke="#14382A"
-        strokeWidth="3.4"
-        strokeLinecap="round"
-        strokeDasharray="0.01 6.2"
-      />
-      <circle cx="30" cy="14.5" r="3.6" fill="#14382A" />
-    </Tile>
+    <CompanyMark {...props}>
+      <path d="M18 7a13 13 0 1 0 8 23.2V33h7V7h-7v2.8A13 13 0 0 0 18 7zm1 7a6 6 0 1 1 0 12 6 6 0 0 1 0-12z" />
+    </CompanyMark>
   )
 }
 
-export function OvinghamMark(props: IconProps) {
+export function OvinghamLogo(props: IconProps) {
   return (
-    <Tile from="#DDADB9" to="#9A5B6E" {...props}>
-      <circle cx="20" cy="20" r="9" fill="none" stroke="#2B1820" strokeWidth="3.5" />
-      <circle cx="26.4" cy="13.6" r="3" fill="#F6E7C8" />
-    </Tile>
+    <CompanyMark {...props}>
+      <path d="M18.7 4v26a13 13 0 0 1 0-26zM21.3 10a13 13 0 0 1 0 26z" />
+    </CompanyMark>
   )
 }
 
 export function ByrnessMark(props: IconProps) {
   return (
-    <Tile from="#6E9A5B" to="#2F4A27" {...props}>
-      <path fill="#fff" d="M20 9 31 19h-3.5v11h-15V19H9Z" />
-      <path fill="#2F4A27" d="M18 30v-6.5a2 2 0 0 1 4 0V30Z" />
-    </Tile>
+    <CompanyMark {...props}>
+      <rect width="40" height="40" fill="#2F5D3A" />
+      <g fill="#FFFFFF" transform="translate(7.5 7) scale(.63)">
+        <path d="M20 5a13 13 0 0 0-13 13v17h26V18A13 13 0 0 0 20 5zm0 7a6.5 6.5 0 0 1 6.5 6.5V35h-13V18.5A6.5 6.5 0 0 1 20 12z" />
+        <path d="M17.5 24.5a2.5 2.5 0 0 1 5 0V35h-5z" />
+      </g>
+    </CompanyMark>
   )
 }
 

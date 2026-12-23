@@ -1,12 +1,12 @@
 import { ChevronRightIcon } from 'lucide-react'
 
 import {
-  AlnmouthMark,
-  AmbleMark,
-  CrasterMark,
-  MalhamMark,
-  OvinghamMark,
-  WylamMark,
+  AlnmouthLogo,
+  AmbleLogo,
+  CrasterLogo,
+  LogoMark,
+  OvinghamLogo,
+  WylamLogo,
 } from '@/components/icons'
 import { SectionActions } from '@/components/section-actions'
 import { SiteLink } from '@/components/site-link'
@@ -16,11 +16,15 @@ import { cn } from '@/lib/utils'
 
 // Each customer's wordmark keeps its own weight and spacing, the way a row of real logos would.
 const CUSTOMERS = [
-  { name: 'Wylam', Mark: WylamMark, className: 'font-bold tracking-tight' },
-  { name: 'Alnmouth', Mark: AlnmouthMark, className: 'font-semibold tracking-tight' },
-  { name: 'Craster', Mark: CrasterMark, className: 'font-light tracking-wide' },
-  { name: 'amble', Mark: AmbleMark, className: 'font-medium tracking-tight' },
-  { name: 'Ovingham', Mark: OvinghamMark, className: 'font-light tracking-tight' },
+  { name: 'Wylam', Mark: WylamLogo, className: 'font-bold tracking-tight' },
+  { name: 'Alnmouth', Mark: AlnmouthLogo, className: 'font-semibold tracking-tight' },
+  {
+    name: 'Craster',
+    Mark: CrasterLogo,
+    className: 'text-base font-medium tracking-widest uppercase',
+  },
+  { name: 'amble', Mark: AmbleLogo, className: 'font-semibold tracking-tighter' },
+  { name: 'Ovingham', Mark: OvinghamLogo, className: 'font-normal tracking-tight' },
 ]
 
 export function Hero() {
@@ -37,7 +41,7 @@ export function Hero() {
             href={hero.release.href}
             className="gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            <MalhamMark className="size-5 shrink-0 rounded-md" />
+            <LogoMark className="size-4 shrink-0 text-foreground" />
             <span>{richText(hero.release.text)}</span>
             <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
           </SiteLink>
@@ -72,7 +76,7 @@ export function Hero() {
                 translate="no"
                 className="flex items-center gap-2 text-lg leading-none text-foreground/80"
               >
-                <Mark className="size-6 shrink-0 rounded-md" />
+                <Mark className="size-6 shrink-0" />
                 <span className={cn('font-heading', className)}>{name}</span>
               </li>
             ))}

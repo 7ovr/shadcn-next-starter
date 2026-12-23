@@ -5,7 +5,7 @@ import {
   RecordScene,
   VoiceScene,
 } from '@/components/feature-scenes'
-import { MalhamMark } from '@/components/icons'
+import { LogoMark } from '@/components/icons'
 import { Section, SectionEyebrow, SectionHeading } from '@/components/section'
 import { type FeatureScene, features } from '@/content/features'
 import { richText } from '@/lib/rich-text'
@@ -25,7 +25,7 @@ export function Features() {
       <SectionHeading
         sectionId="features"
         eyebrow={
-          <SectionEyebrow mark={<MalhamMark className="size-5 shrink-0 rounded-md" />}>
+          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0 text-foreground" />}>
             {features.eyebrow}
           </SectionEyebrow>
         }

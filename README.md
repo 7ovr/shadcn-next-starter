@@ -178,7 +178,7 @@ Every page is prerendered at build time, so the server only ever sends finished 
 1. Set the name, the search title and description, the email addresses and your social profiles in `src/config/site.ts`.
 2. Rewrite the copy in `src/content/`, one file per section. Words between `**` are emphasised.
 3. Reorder or drop sections in `src/app/page.tsx`.
-4. Swap the icons in `src/app/`, the images in `public/brand/` and `MalhamMark` in `src/components/icons.tsx` for your own mark.
+4. Swap the icons in `src/app/`, the images in `public/brand/` and the shapes in `LOGO` in `src/components/icons.tsx` for your own mark. The four squares there are the 7Ovr logo, a stand-in until you do.
 5. Replace the drawings, the customers and the quotes with your own. The people and companies on the page are made up, so none of them can stay.
 6. Restyle it with a preset, as described under [Theme](#theme).
 7. Set `NEXT_PUBLIC_APP_URL` once your product has an address, so its buttons lead there and the header shows Sign In.
@@ -297,7 +297,7 @@ Anywhere else, set `SITE_URL` to your domain and `SITE_ENV=production`, then run
 
 ## Credits
 
-The sections started as free blocks from [7Ovr](https://7ovr.com/blocks). The logos of real products belong to their owners; Malham, its customers and the people on the page are made up.
+The sections started as free blocks from [7Ovr](https://7ovr.com/blocks). The logo on the page is the 7Ovr logo, so replace it with yours before you publish. The logos of real products belong to their owners; Malham, its customers and the people on the page are made up.
 
 ## Contributing
 
