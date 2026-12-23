@@ -21,13 +21,13 @@ function Tile({ from, to, children, ...props }: IconProps & { from: string; to: 
   )
 }
 
-// The product's own mark: two arches, one inside the other, after the cove it is named for.
+// The product's own mark: two linked rings, the studio and its client.
 export function MalhamMark(props: IconProps) {
   return (
-    <Tile from="#D9F36E" to="#9CCB1F" {...props}>
-      <g fill="none" stroke="#1D2B06" strokeWidth="3.5" strokeLinecap="round">
-        <path d="M9.5 29.5V20.5a10.5 10.5 0 0 1 21 0v9" />
-        <path d="M16.5 29.5v-8.5a3.5 3.5 0 0 1 7 0v8.5" />
+    <Tile from="#4A2A5C" to="#1E0F27" {...props}>
+      <g fill="none" stroke="#FFC857" strokeWidth="3">
+        <circle cx="16" cy="20" r="6.5" />
+        <circle cx="24" cy="20" r="6.5" />
       </g>
     </Tile>
   )
@@ -48,13 +48,17 @@ export function WylamMark(props: IconProps) {
   )
 }
 
-export function CamboMark(props: IconProps) {
+export function AlnmouthMark(props: IconProps) {
   return (
-    <Tile from="#4A2A5C" to="#1E0F27" {...props}>
-      <g fill="none" stroke="#FFC857" strokeWidth="3">
-        <circle cx="16" cy="20" r="6.5" />
-        <circle cx="24" cy="20" r="6.5" />
-      </g>
+    <Tile from="#2E3350" to="#121526" {...props}>
+      <path fill="#FF9F5A" d="M20 9 30 27H10Z" />
+      <path
+        fill="none"
+        stroke="#8FB4FF"
+        strokeWidth="2.5"
+        strokeLinecap="round"
+        d="M9 31.5c2.2 0 2.2-1.5 4.4-1.5s2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5 2.2 1.5 4.4 1.5 2.2-1.5 4.4-1.5"
+      />
     </Tile>
   )
 }

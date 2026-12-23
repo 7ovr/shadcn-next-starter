@@ -1,8 +1,8 @@
 import { ChevronRightIcon } from 'lucide-react'
 
 import {
+  AlnmouthMark,
   AmbleMark,
-  CamboMark,
   CrasterMark,
   MalhamMark,
   OvinghamMark,
@@ -17,7 +17,7 @@ import { cn } from '@/lib/utils'
 // Each customer's wordmark keeps its own weight and spacing, the way a row of real logos would.
 const CUSTOMERS = [
   { name: 'Wylam', Mark: WylamMark, className: 'font-bold tracking-tight' },
-  { name: 'cambo', Mark: CamboMark, className: 'font-semibold tracking-tight' },
+  { name: 'Alnmouth', Mark: AlnmouthMark, className: 'font-semibold tracking-tight' },
   { name: 'Craster', Mark: CrasterMark, className: 'font-light tracking-wide' },
   { name: 'amble', Mark: AmbleMark, className: 'font-medium tracking-tight' },
   { name: 'Ovingham', Mark: OvinghamMark, className: 'font-light tracking-tight' },
