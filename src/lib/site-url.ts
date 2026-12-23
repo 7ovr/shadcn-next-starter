@@ -22,6 +22,8 @@ function originOf(siteUrl: string): string {
 }
 
 // Only production belongs in search: Vercel's production deploys, or any host that sets SITE_ENV=production.
+// SITE_NOINDEX=true keeps a public site, such as a demo, out of it.
 export function isIndexable(env: Env = process.env): boolean {
+  if (env.SITE_NOINDEX === 'true') return false
   return env.SITE_ENV === 'production' || env.VERCEL_ENV === 'production'
 }

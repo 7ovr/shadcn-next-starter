@@ -1,27 +1,42 @@
 'use client'
 
-import Link from 'next/link'
+import {
+  ChevronRightIcon,
+  CircleCheckIcon,
+  FilePlusIcon,
+  KanbanIcon,
+  type LucideIcon,
+  PlugIcon,
+} from 'lucide-react'
 
-import { HomeLink } from '@/components/home-link'
+import { ButtonLink } from '@/components/button-link'
 import { Logo } from '@/components/logo'
+import { SiteLink } from '@/components/site-link'
 import { Sheet, SheetContent, SheetHeader, SheetTitle } from '@/components/ui/sheet'
-import type { NavLink } from '@/content/navigation'
+import {
+  type ProductScene,
+  headerAction,
+  headerNav,
+  productLinks,
+  signIn,
+} from '@/content/navigation'
+import { richText } from '@/lib/rich-text'
 
-const LINK_CLASS =
-  'rounded-md px-3 py-2 text-base text-muted-foreground transition-colors hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring focus-visible:outline-none'
+const ICONS = {
+  boards: KanbanIcon,
+  approvals: CircleCheckIcon,
+  changes: FilePlusIcon,
+  integrations: PlugIcon,
+} satisfies Record<ProductScene, LucideIcon>
 
 export function MobileNavSheet({
   open,
   onOpenChange,
-  links,
   trigger,
-  children,
 }: {
   open: boolean
   onOpenChange: (open: boolean) => void
-  links: NavLink[]
   trigger: React.RefObject<HTMLButtonElement | null>
-  children: React.ReactNode
 }) {
   const close = () => onOpenChange(false)
 
@@ -36,21 +51,54 @@ export function MobileNavSheet({
           </span>
           <Logo />
         </SheetHeader>
-        <nav aria-label="Mobile" className="flex flex-col gap-1 px-4">
-          {links.map((link) =>
-            // Home goes through HomeLink, which scrolls to the top on the page already open.
-            link.href === '/' ? (
-              <HomeLink key={link.href} onClick={close} className={LINK_CLASS}>
-                {link.label}
-              </HomeLink>
-            ) : (
-              <Link key={link.href} href={link.href} onClick={close} className={LINK_CLASS}>
-                {link.label}
-              </Link>
-            ),
-          )}
+        <nav aria-label="Mobile" className="flex flex-col px-4">
+          <ul className="flex flex-col border-b pb-3">
+            {productLinks.map((link) => {
+              const Icon = ICONS[link.scene]
+              return (
+                <li key={link.scene} className="grid">
+                  <SiteLink
+                    href={link.href}
+                    onClick={close}
+                    className="gap-3 rounded-lg py-2.5 focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                  >
+                    <Icon aria-hidden="true" className="mt-0.5 size-4.5 shrink-0 self-start" />
+                    <span className="flex flex-col gap-0.5">
+                      <span className="font-medium">{link.label}</span>
+                      <span className="text-sm text-muted-foreground">
+                        {richText(link.description)}
+                      </span>
+                    </span>
+                  </SiteLink>
+                </li>
+              )
+            })}
+          </ul>
+          <ul className="flex flex-col divide-y">
+            {headerNav.map((link) => (
+              <li key={link.href} className="grid">
+                <SiteLink
+                  href={link.href}
+                  onClick={close}
+                  className="h-14 justify-between rounded-lg font-heading text-xl font-semibold tracking-tight focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+                >
+                  {link.label}
+                  <ChevronRightIcon aria-hidden="true" className="size-4 text-muted-foreground" />
+                </SiteLink>
+              </li>
+            ))}
+          </ul>
         </nav>
-        <div className="mt-auto grid p-4">{children}</div>
+        <div className="mt-auto grid gap-2 border-t p-4">
+          {signIn && (
+            <ButtonLink href={signIn.href} variant="secondary" size="lg" onClick={close}>
+              {signIn.label}
+            </ButtonLink>
+          )}
+          <ButtonLink href={headerAction.href} size="lg" onClick={close}>
+            {headerAction.label}
+          </ButtonLink>
+        </div>
       </SheetContent>
     </Sheet>
   )

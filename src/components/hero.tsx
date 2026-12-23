@@ -1,70 +1,105 @@
-import { ZapIcon } from 'lucide-react'
+import { ChevronRightIcon } from 'lucide-react'
 
-import { CopyCommand } from '@/components/copy-command'
-import { Eyebrow } from '@/components/eyebrow'
-import { HeroLogos } from '@/components/hero-logos'
-import { TemplateLink } from '@/components/template-link'
+import {
+  AmbleMark,
+  CamboMark,
+  CrasterMark,
+  MalhamMark,
+  OvinghamMark,
+  WylamMark,
+} from '@/components/icons'
+import { SectionActions } from '@/components/section-actions'
+import { SiteLink } from '@/components/site-link'
 import { hero } from '@/content/hero'
-import { withInlineCode } from '@/lib/inline-code'
+import { richText } from '@/lib/rich-text'
 import { cn } from '@/lib/utils'
 
-// The eyebrow bolt, filled like the one on starter.7ovr.com.
-function FilledZap({ className }: { className?: string }) {
-  return <ZapIcon className={cn(className, 'fill-current')} />
-}
+// Each customer's wordmark keeps its own weight and spacing, the way a row of real logos would.
+const CUSTOMERS = [
+  { name: 'Wylam', Mark: WylamMark, className: 'font-bold tracking-tight' },
+  { name: 'cambo', Mark: CamboMark, className: 'font-semibold tracking-tight' },
+  { name: 'Craster', Mark: CrasterMark, className: 'font-light tracking-wide' },
+  { name: 'amble', Mark: AmbleMark, className: 'font-medium tracking-tight' },
+  { name: 'Ovingham', Mark: OvinghamMark, className: 'font-light tracking-tight' },
+]
 
 export function Hero() {
-  const [before, after] = hero.title.split(hero.titleEmphasis)
-  // On a large screen the last word before the emphasis moves down with it; narrower screens balance their own lines.
-  const cut = before.trimEnd().lastIndexOf(' ')
-  // Its first two words stay together, so a narrow screen never ends a line on a lone chip.
-  const emphasis = hero.titleEmphasis.replace(' ', ' ')
+  const [before] = hero.title.split(hero.titleEmphasis)
 
   return (
     <section
       aria-labelledby="hero-title"
-      className="relative isolate px-4 pt-20 pb-12 sm:px-6 sm:pt-28 sm:pb-16"
+      className="px-4 pt-16 pb-12 text-pretty sm:px-6 sm:pt-24 sm:pb-16"
     >
-      {/* Taller than the hero on purpose: it fades out behind the stack strip instead of stopping at a hard edge. */}
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-x-0 top-0 -z-10 mx-auto h-176 max-w-5xl bg-glow"
-      />
-      <HeroLogos />
-
-      <div className="relative mx-auto flex max-w-4xl flex-col items-center gap-6 text-center">
+      <div className="mx-auto flex max-w-4xl flex-col items-center text-center">
         <div className="animate-rise-fade motion-reduce:animate-none">
-          <Eyebrow icon={FilledZap} {...hero.eyebrow} />
+          <SiteLink
+            href={hero.release.href}
+            className="gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
+          >
+            <MalhamMark className="size-5 shrink-0 rounded-md" />
+            <span>{richText(hero.release.text)}</span>
+            <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
+          </SiteLink>
         </div>
+
         {/* No fade on the headline: it is the largest paint, and a transparent element is skipped for it. */}
         <h1
           id="hero-title"
-          className="animate-rise font-heading text-4xl font-bold tracking-tighter text-balance delay-75 motion-reduce:animate-none sm:text-5xl"
+          className="mt-6 animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
         >
-          {before.slice(0, cut)}
-          <br className="max-lg:hidden" />
-          {before.slice(cut)}
-          {/* A chip like the inline code on the page, in a lighter weight than the headline. */}
-          <em className="rounded-xl bg-foreground/10 box-decoration-clone px-3 font-light not-italic">
-            {emphasis}
-          </em>
-          {after}
+          {before}
+          <span className="relative inline-block text-primary">
+            {hero.titleEmphasis}
+            <Swash />
+          </span>
         </h1>
-        <p className="max-w-2xl animate-rise-fade text-lg text-pretty text-muted-foreground delay-150 motion-reduce:animate-none">
-          {withInlineCode(hero.description)}
+
+        <p className="mt-7 max-w-xl animate-rise-fade text-base text-muted-foreground delay-150 motion-reduce:animate-none sm:text-lg">
+          {richText(hero.description)}
         </p>
-        <div className="mt-2 flex max-w-full animate-rise-fade flex-wrap items-center justify-center gap-3 delay-200 motion-reduce:animate-none">
-          <CopyCommand command={hero.command} highlight={hero.commandHighlight} />
-          <TemplateLink
-            href={hero.action.href}
-            label={hero.action.label}
-            trackClick={
-              process.env.VERCEL_ENV === 'production' &&
-              process.env.ENABLE_VERCEL_ANALYTICS === 'true'
-            }
-          />
+
+        <div className="mt-9 flex w-full animate-rise-fade justify-center delay-200 motion-reduce:animate-none">
+          <SectionActions prominent primary={hero.primaryAction} secondary={hero.secondaryAction} />
+        </div>
+
+        <div className="mt-16 w-full border-t sm:mt-20">
+          <p className="mt-8 text-sm text-muted-foreground">{richText(hero.proof)}</p>
+          <ul className="mt-6 flex flex-wrap items-center justify-center gap-x-8 gap-y-4 sm:gap-x-10">
+            {CUSTOMERS.map(({ name, Mark, className }) => (
+              <li
+                key={name}
+                translate="no"
+                className="flex items-center gap-2 text-lg leading-none text-foreground/80"
+              >
+                <Mark className="size-6 shrink-0 rounded-md" />
+                <span className={cn('font-heading', className)}>{name}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </div>
     </section>
+  )
+}
+
+// One pen stroke under the words that matter; it stretches with them and keeps its thickness.
+function Swash() {
+  return (
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 300 14"
+      preserveAspectRatio="none"
+      className="pointer-events-none absolute -bottom-1 left-0 h-1.5 w-full sm:-bottom-2 sm:h-3"
+    >
+      <path
+        d="M3 10C70 3 190 2 297 7"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="5"
+        strokeLinecap="round"
+        vectorEffect="non-scaling-stroke"
+      />
+    </svg>
   )
 }

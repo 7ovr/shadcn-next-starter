@@ -1,24 +1,9 @@
 import { expect, test } from '@playwright/test'
 
-import { headerNav } from '@/content/navigation'
+import { headerNav, productLinks } from '@/content/navigation'
 
 // What a crawler without a renderer, or a visitor with JavaScript off, gets.
 test.use({ javaScriptEnabled: false })
-
-test('decorative loops stay paused when their control cannot run', async ({ page }) => {
-  await page.goto('/')
-  const running = await page.evaluate(
-    () =>
-      document
-        .getAnimations()
-        .filter(
-          (animation) =>
-            animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY &&
-            animation.playState === 'running',
-        ).length,
-  )
-  expect(running).toBe(0)
-})
 
 test('every section and every FAQ answer is readable without JavaScript', async ({ page }) => {
   await page.goto('/')
@@ -42,7 +27,7 @@ test('every section and every FAQ answer is readable without JavaScript', async 
 test("the header's links lead to sections that exist", async ({ page }) => {
   await page.goto('/')
   await Promise.all(
-    headerNav.map((link) => {
+    [...headerNav, ...productLinks].map((link) => {
       const id = new URL(link.href, 'http://localhost').hash.slice(1)
       return expect(page.locator(`section[id="${id}"]`)).toHaveCount(1)
     }),

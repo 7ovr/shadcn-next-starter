@@ -1,78 +1,91 @@
-import { MessageCircleQuestionMarkIcon } from 'lucide-react'
-
-import { siteConfig } from '@/config/site'
-
 export type Faq = { question: string; answer: string }
 
-// Plain strings, so the section and its FAQPage JSON-LD read one source. Backticks render as inline code.
+export type FaqTopic = { id: string; label: string; items: Faq[] }
+
 export const faq = {
-  eyebrow: { icon: MessageCircleQuestionMarkIcon, lead: 'Before You', emphasis: 'Clone It' },
-  title: 'Questions & Answers',
-  description: 'What ships in the starter, what it costs, and how it fits your stack.',
-  contact: {
-    title: 'Still have a question?',
-    action: { label: 'Ask On GitHub', href: siteConfig.links.issues },
-  },
-  items: [
+  eyebrow: '**Malham** Help',
+  title: 'How Can We Help?',
+  description:
+    'Search every answer, or pick a topic. Most questions about **working with clients** are here.',
+  empty: { title: 'No Answer For', hint: 'Try a shorter word, like **invoice** or **client**.' },
+  topics: [
     {
-      question: 'What is the 7Ovr Landing Starter?',
-      answer:
-        'A free, open-source Next.js 16 starter for landing pages, built on shadcn/ui and Base UI. It includes a prerendered example page, editable sections and automated checks for metadata and accessibility.',
+      id: 'general',
+      label: 'General',
+      items: [
+        {
+          question: 'What does Malham replace?',
+          answer:
+            'The status report, the approval email and the invoice spreadsheet. Your code, designs and issues stay in the tools you already use.',
+        },
+        {
+          question: 'How long does it take to set up?',
+          answer:
+            'Most studios share their first board the same morning. Connect GitHub or Linear, pick the project and its open issues are imported for you.',
+        },
+        {
+          question: 'Can we use our own domain?',
+          answer:
+            'Yes, on every plan. Add one DNS record and clients open their board at an address like projects.wylam.example.',
+        },
+        {
+          question: 'Can we take our data with us?',
+          answer:
+            'Yes. Export every project, approval and invoice as CSV and PDF at any time, from any plan, without asking us.',
+        },
+      ],
     },
     {
-      question: 'Is it free for commercial projects?',
-      answer:
-        'Yes. The MIT license allows commercial use. Keep the copyright and license notice with copies or substantial portions of the source.',
+      id: 'clients',
+      label: 'Clients',
+      items: [
+        {
+          question: 'Do clients need an account?',
+          answer:
+            'No. They open a private link from their email and can comment, approve and pay. You can require a one-time code for sensitive projects.',
+        },
+        {
+          question: 'What can a client see?',
+          answer:
+            'Only what you share. Internal notes, hourly rates and other projects are hidden from every client by default.',
+        },
+        {
+          question: 'What happens when a client asks for more?',
+          answer:
+            'It becomes a change request with its own hours and price. Nobody starts on it until the client approves, and it goes on the next invoice.',
+        },
+        {
+          question: 'Does an approval hold up later?',
+          answer:
+            'Each approval records who gave it, when, and the exact version they saw. You can attach that record to the invoice as a PDF.',
+        },
+      ],
     },
     {
-      question: 'What do I need installed?',
-      answer:
-        'Node 24 or newer and pnpm 12 or newer. There is no global CLI to install and no account to create.',
+      id: 'billing',
+      label: 'Billing',
+      items: [
+        {
+          question: 'Do you take a cut of our invoices?',
+          answer:
+            'No. Clients pay you through your own Stripe account, so only the standard Stripe fees apply on top of your plan.',
+        },
+        {
+          question: 'Is the price per person?',
+          answer:
+            'No. Each plan is one price for the whole studio, with unlimited teammates and unlimited clients.',
+        },
+        {
+          question: 'Can we switch plans later?',
+          answer:
+            'Any time. Moving up takes effect at once and you pay the difference; moving down applies from your next bill.',
+        },
+        {
+          question: 'Can we get a refund?',
+          answer:
+            'Yearly plans come with a 30-day money-back guarantee. Write to us within 30 days of paying and you get all of it back.',
+        },
+      ],
     },
-    {
-      question: 'What does tested mean here?',
-      answer:
-        'Playwright checks the built site for metadata, landmarks, readable content with JavaScript off, and noindex on preview deploys. CI also runs Lighthouse, unit tests, and lint, format and type checks.',
-    },
-    {
-      question: 'Does the page work without JavaScript?',
-      answer:
-        'Yes. Every section and FAQ answer is in the server-rendered HTML. Interactive controls and optional analytics use JavaScript.',
-    },
-    {
-      question: 'Where do I change the copy?',
-      answer:
-        'Site-wide details live in `src/config/site.ts`, and the copy lives in `src/content/`, one file per section. The sections only render what they are given.',
-    },
-    {
-      question: 'Does it include auth, a database or analytics?',
-      answer:
-        'Vercel Web Analytics is included and off by default. Enable it in your Vercel project and set `ENABLE_VERCEL_ANALYTICS=true` for Production. Authentication and a database are up to your app.',
-    },
-    {
-      question: 'How do I restyle it?',
-      answer:
-        'Build a preset on ui.shadcn.com/create and run `pnpm exec shadcn apply <code>`. Colors, radius and fonts all come from shadcn theme tokens, so every section follows.',
-    },
-    {
-      question: 'Can I add 7Ovr blocks to it?',
-      answer:
-        'Yes. It is a standard shadcn/ui project, so all 540+ blocks install straight into it, source included: free ones with `pnpm exec shadcn add @7ovr/<name>`, Pro ones from `@7ovr-pro` with a license key.',
-    },
-    {
-      question: 'Does it work with coding agents?',
-      answer:
-        'Yes. `CLAUDE.md` holds every convention and `AGENTS.md` points to it, so Claude Code, Codex and Cursor keep new pages and sections on the same patterns.',
-    },
-    {
-      question: 'Where can I deploy it?',
-      answer:
-        'Vercel works with no setup. It is a standard Next.js app, so any host that runs `next start` works too; there, set `SITE_URL` and `SITE_ENV=production` before you build, so canonicals and indexing are right.',
-    },
-    {
-      question: 'How do I keep it updated?',
-      answer:
-        'It is source you own, so nothing updates behind your back. Renovate keeps the dependencies current, and you pull in the upstream changes you want.',
-    },
-  ] satisfies Faq[],
+  ] as FaqTopic[],
 }

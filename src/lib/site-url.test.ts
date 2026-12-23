@@ -42,4 +42,10 @@ describe('isIndexable', () => {
     expect(isIndexable({ VERCEL_ENV: 'preview' })).toBe(false)
     expect(isIndexable({})).toBe(false)
   })
+
+  it('lets a production site stay out of search on request', () => {
+    expect(isIndexable({ VERCEL_ENV: 'production', SITE_NOINDEX: 'true' })).toBe(false)
+    expect(isIndexable({ SITE_ENV: 'production', SITE_NOINDEX: 'true' })).toBe(false)
+    expect(isIndexable({ SITE_ENV: 'production', SITE_NOINDEX: '' })).toBe(true)
+  })
 })

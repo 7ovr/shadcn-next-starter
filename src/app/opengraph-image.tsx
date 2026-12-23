@@ -10,7 +10,6 @@ export const contentType = OG_CONTENT_TYPE
 export default function Image() {
   return createOgImage({
     title: hero.title,
-    eyebrow: `${hero.eyebrow.lead} ${hero.eyebrow.emphasis}`,
     description: siteConfig.tagline,
     cta: headerAction.label,
   })

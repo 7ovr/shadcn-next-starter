@@ -1,33 +1,14 @@
 import { siteConfig } from '@/config/site'
 
+// Words between ** are emphasised, on the page and nowhere else.
 export const hero = {
-  eyebrow: { lead: 'Free And', emphasis: 'Open Source' },
-  title: 'The free Next.js landing page template with shadcn/ui, SEO and tests built in.',
-  titleEmphasis: 'shadcn/ui, SEO and tests built in.',
+  release: { text: '**Malham 3** Prices Change Requests', href: '/#features' },
+  title: 'Every client project, approved and paid.',
+  // The part of the headline that gets the pen stroke.
+  titleEmphasis: 'approved and paid.',
   description:
-    'A landing page template on Next.js 16, shadcn/ui and Base UI, and this page is exactly what you clone. Edit the copy, apply a preset and deploy with metadata, a sitemap and preview noindex already tested.',
-  command: `git clone ${siteConfig.links.repository}`,
-  commandHighlight: siteConfig.links.repository.split('/').pop(),
-  action: { label: 'Use This Template', href: siteConfig.links.template },
+    'Malham shows what is being built, keeps every client approval in writing and sends **the invoice the day a milestone is signed off**.',
+  primaryAction: { label: 'Start For Free', href: siteConfig.links.app },
+  secondaryAction: { label: 'See How It Works', href: '/#how-it-works' },
+  proof: 'Client work runs on Malham at **1,400 Software Houses**',
 }
-
-export const stack = {
-  caption: 'Built on the stack you already use',
-  items: [
-    'Next.js',
-    'React',
-    'TypeScript',
-    'Tailwind CSS',
-    'shadcn/ui',
-    'Base UI',
-    'Vercel',
-    'Vitest',
-    'Playwright',
-    'Lighthouse',
-    'pnpm',
-    'Node.js',
-    'Oxc',
-    'Lefthook',
-    'Lucide',
-  ],
-} as const

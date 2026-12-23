@@ -5,14 +5,13 @@ import { useEffect, useRef, useState } from 'react'
 
 import type { MobileNavSheet } from '@/components/mobile-nav-sheet'
 import { Button } from '@/components/ui/button'
-import type { NavLink } from '@/content/navigation'
 
 // The sheet and its dialog code load on first use, so only visitors who open the menu download them.
 function loadSheet() {
   return import('@/components/mobile-nav-sheet').then((module) => module.MobileNavSheet)
 }
 
-export function MobileNav({ links, children }: { links: NavLink[]; children: React.ReactNode }) {
+export function MobileNav() {
   const [open, setOpen] = useState(false)
   // Kept in state, not behind Suspense, which holds a freshly loaded sheet back for a moment.
   const [Sheet, setSheet] = useState<typeof MobileNavSheet | null>(null)
@@ -24,7 +23,7 @@ export function MobileNav({ links, children }: { links: NavLink[]; children: Rea
 
   // Phones and tablets get around through the menu, so they fetch it at the first scroll or touch; wider screens never do.
   useEffect(() => {
-    if (!window.matchMedia('(width < 80rem)').matches) return
+    if (!window.matchMedia('(width < 64rem)').matches) return
     const preload = () => {
       void loadSheet().then((component) => setSheet(() => component))
     }
@@ -56,11 +55,7 @@ export function MobileNav({ links, children }: { links: NavLink[]; children: Rea
       >
         <MenuIcon aria-hidden="true" />
       </Button>
-      {Sheet && (
-        <Sheet open={open} onOpenChange={setOpen} links={links} trigger={trigger}>
-          {children}
-        </Sheet>
-      )}
+      {Sheet && <Sheet open={open} onOpenChange={setOpen} trigger={trigger} />}
     </>
   )
 }

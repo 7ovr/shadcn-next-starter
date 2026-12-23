@@ -1,93 +1,41 @@
-import {
-  GitCommitHorizontalIcon,
-  ImageIcon,
-  LayersIcon,
-  LinkIcon,
-  type LucideIcon,
-  MoonStarIcon,
-} from 'lucide-react'
+export type FeatureScene = 'call' | 'agenda' | 'change' | 'voice' | 'record'
 
-import { siteConfig } from '@/config/site'
-
-export type FeatureVisual =
-  | 'prerender'
-  | 'metadata'
-  | 'quality'
-  | 'no-javascript'
-  | 'content'
-  | 'presets'
-
-type FeatureItem = {
-  visual: FeatureVisual
-  title: string
-  description: string
-  link?: { label: string; href: string }
-}
+type Feature = { scene: FeatureScene; title: string; description: string }
 
 export const features = {
-  eyebrow: { icon: LayersIcon, lead: 'Everything', emphasis: 'Already Wired' },
-  title: 'Everything The Template Ships, Wired And Tested',
+  eyebrow: '**Malham** For Software Houses',
+  title: 'Every Yes From The Client, In Writing',
   description:
-    'Start with prerendered pages, editable content, and checks that run against the production build.',
+    'Malham sits in on client calls, prices the extra work and keeps **who approved what**, so nobody argues when the invoice arrives.',
+  // The first one leads: it is drawn twice as wide.
   items: [
     {
-      visual: 'prerender',
-      title: 'Static And Fast By Default',
+      scene: 'call',
+      title: 'Client Calls, Summed Up',
       description:
-        'The site prerenders to HTML at build time. CI checks the homepage against Lighthouse performance and accessibility budgets.',
+        'The call ends with **three decisions and two owners** already on the board, so nobody writes minutes again.',
     },
     {
-      visual: 'metadata',
-      title: 'Tested Search Metadata',
+      scene: 'agenda',
+      title: 'Reviews Sit In Your Day',
       description:
-        'The template generates titles, canonical URLs, social cards and a sitemap. Playwright checks production metadata and preview noindex directives.',
+        'Book the review once and **everyone gets the agenda** in their own calendar, the client included.',
     },
     {
-      visual: 'quality',
-      title: 'Tested On Every Push',
+      scene: 'change',
+      title: 'Extra Work, Priced First',
       description:
-        'Vitest, Playwright and Lighthouse run in CI beside lint, format and type checks, so what works today keeps working.',
-      link: { label: 'View CI Checks', href: siteConfig.links.ci },
+        'A new request shows its hours, and work starts **only after the client approves**.',
     },
     {
-      visual: 'no-javascript',
-      title: 'Accessible By Default',
-      description:
-        'One h1 per page, a skip link, visible focus and reduced motion, and every section stays readable with JavaScript off.',
+      scene: 'voice',
+      title: 'Voice Notes Become Text',
+      description: 'Clients talk, the team reads. Every note is **searchable** the moment it ends.',
     },
     {
-      visual: 'content',
-      title: 'Every Word In One Place',
-      description:
-        'All the copy lives in typed files under `src/content/`, one per section, so a new headline never means touching a component.',
+      scene: 'record',
+      title: 'Nothing Moves Unseen',
+      description: 'See who changed a milestone, an invoice or a date, **kept for a full year**.',
     },
-    {
-      visual: 'presets',
-      title: 'One Preset Restyles It All',
-      description:
-        'Colors, radius and fonts come from shadcn theme tokens, so `shadcn apply` restyles every section, in light and dark.',
-    },
-  ] satisfies FeatureItem[] as FeatureItem[],
-  extras: [
-    {
-      icon: ImageIcon,
-      title: 'Share Cards For Every Page',
-      description: "Open Graph images drawn at build time in your theme's colors.",
-    },
-    {
-      icon: MoonStarIcon,
-      title: 'Dark Mode Without A Flash',
-      description: 'Light, dark and system themes, set before the first paint.',
-    },
-    {
-      icon: GitCommitHorizontalIcon,
-      title: 'Guarded Commits',
-      description: 'Git hooks format and lint staged files on every commit.',
-    },
-    {
-      icon: LinkIcon,
-      title: 'Clone-Safe URLs',
-      description: 'A fresh deploy points its canonicals at its own domain.',
-    },
-  ] satisfies { icon: LucideIcon; title: string; description: string }[],
+  ] satisfies Feature[],
 }

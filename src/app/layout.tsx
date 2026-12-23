@@ -3,7 +3,7 @@ import { join } from 'node:path'
 
 import { Analytics } from '@vercel/analytics/next'
 import type { Viewport } from 'next'
-import { Geist_Mono, Oxanium } from 'next/font/google'
+import { Outfit } from 'next/font/google'
 
 import './globals.css'
 import { JsonLd } from '@/components/json-ld'
@@ -15,12 +15,7 @@ import { siteSchemas } from '@/lib/structured-data'
 import { readRootTokens, toHex } from '@/lib/theme-tokens'
 import { cn } from '@/lib/utils'
 
-const oxanium = Oxanium({ subsets: ['latin'], variable: '--font-sans' })
-
-const fontMono = Geist_Mono({
-  subsets: ['latin'],
-  variable: '--font-mono',
-})
+const outfit = Outfit({ subsets: ['latin'], variable: '--font-sans' })
 
 // Site-wide defaults with no canonical, so a page that forgets its own metadata never claims to be the home page.
 export const metadata = createMetadata({})
@@ -51,7 +46,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn('antialiased', fontMono.variable, 'font-sans', oxanium.variable)}
+      className={cn('antialiased', 'font-sans', outfit.variable)}
     >
       <body>
         <JsonLd data={siteSchemas()} />

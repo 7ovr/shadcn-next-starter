@@ -58,7 +58,7 @@ test('a header link jumps straight to its section', async ({ page }) => {
   await page.goto('/')
   const link = page
     .getByRole('navigation', { name: 'Main' })
-    .getByRole('link', { name: 'Questions & Answers' })
+    .getByRole('link', { name: 'Questions' })
 
   // Every scroll position for a second after the click: a smooth scroll passes through many, a jump through one.
   const positions = await link.evaluate(
@@ -80,15 +80,23 @@ test('a header link jumps straight to its section', async ({ page }) => {
   await expect(page.locator('#faq-title')).toBeInViewport()
 })
 
-test('the copy button copies the clone command', async ({ page, context }) => {
-  await context.grantPermissions(['clipboard-read', 'clipboard-write'])
+test('the Product menu opens and leads to a section', async ({ page }) => {
   await page.goto('/')
-  await page.getByRole('button', { name: 'Copy Command' }).click()
+  await page.getByRole('button', { name: 'Product' }).click()
+  await page.getByRole('link', { name: 'Client Approvals' }).click()
+  await expect(page).toHaveURL(/#client-access$/)
+  await expect(page.locator('#client-access-title')).toBeInViewport()
+  await expect(page.getByRole('link', { name: 'Client Approvals' })).toBeHidden()
+})
 
-  await expect(page.getByRole('button', { name: 'Copied' })).toBeVisible()
-  expect(await page.evaluate(() => navigator.clipboard.readText())).toBe(
-    `git clone ${siteConfig.links.repository}`,
-  )
+test('the billing tabs change every price', async ({ page }) => {
+  await page.goto('/')
+  const pricing = page.locator('#pricing')
+  await expect(pricing.getByText('$288')).toBeVisible()
+  await pricing.getByRole('tab', { name: 'Monthly' }).click()
+  await expect(pricing.getByText('$288')).toHaveCount(0)
+  await expect(pricing.getByText('Billed Monthly')).toHaveCount(2)
+  await expect(pricing.getByText('Save $60 Yearly')).toBeVisible()
 })
 
 // From a tablet up, the header's parts sit apart and its links keep to one line.
@@ -103,7 +111,6 @@ for (const width of [768, 820, 1024, 1280]) {
       [banner.getByRole('link', { name: siteConfig.name, exact: true })],
       [nav],
       [
-        banner.getByRole('button', { name: 'Pause Animations' }),
         banner.getByRole('link', { name: headerAction.label, exact: true }),
         banner.getByRole('button', { name: 'Open Menu' }),
       ],
@@ -159,7 +166,7 @@ test.describe('on a phone', () => {
     await expect(trigger).toBeFocused()
 
     await trigger.click()
-    await menu.getByRole('link', { name: 'Questions & Answers' }).click()
+    await menu.getByRole('link', { name: 'Questions' }).click()
     await expect(menu).toBeHidden()
     await expect(page).toHaveURL(/#faq$/)
     await expect(page.locator('#faq-title')).toBeInViewport()

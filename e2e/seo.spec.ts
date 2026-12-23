@@ -77,7 +77,7 @@ test.describe('the home page', () => {
     const nodes = await jsonLd(page)
     const types = nodes.map((node) => node['@type'])
     expect(types).toEqual(
-      expect.arrayContaining(['Organization', 'WebSite', 'SoftwareSourceCode', 'FAQPage']),
+      expect.arrayContaining(['Organization', 'WebSite', 'SoftwareApplication', 'FAQPage']),
     )
     expect(nodes.find((node) => node['@type'] === 'WebSite')?.url).toBe(baseURL)
 
@@ -89,7 +89,10 @@ test.describe('the home page', () => {
     expect(entities?.length).toBeGreaterThan(0)
     await Promise.all(
       (entities ?? []).flatMap((entity) => [
-        expect(page.getByRole('heading', { name: entity.name, exact: true })).toHaveCount(1),
+        // Topics that are not open yet are hidden from the role tree, but their questions are on the page.
+        expect(
+          page.getByRole('heading', { name: entity.name, exact: true, includeHidden: true }),
+        ).toHaveCount(1),
         expect(page.locator('p', { hasText: entity.acceptedAnswer.text })).toHaveCount(1),
       ]),
     )
