@@ -49,7 +49,9 @@ export function MobileNavSheet({
           <span className="sr-only">
             <SheetTitle>Menu</SheetTitle>
           </span>
-          <Logo />
+          <span className="flex h-9 items-center">
+            <Logo />
+          </span>
         </SheetHeader>
         <nav aria-label="Mobile" className="flex flex-col px-4">
           <ul className="flex flex-col border-b pb-3">

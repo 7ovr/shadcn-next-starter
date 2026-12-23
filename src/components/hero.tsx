@@ -49,7 +49,7 @@ export function Hero() {
           className="-mx-2 mt-6 animate-rise font-heading text-4xl font-semibold tracking-tight text-balance delay-75 motion-reduce:animate-none sm:text-6xl md:text-7xl"
         >
           {before}
-          <span className="relative inline-block text-primary">
+          <span className="relative inline-block scene-ink">
             {hero.titleEmphasis}
             <Swash />
           </span>

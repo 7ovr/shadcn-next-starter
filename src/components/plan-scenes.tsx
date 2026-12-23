@@ -1,4 +1,4 @@
-import { BellIcon, Building2Icon, CircleCheckIcon, RefreshCwIcon } from 'lucide-react'
+import { BellIcon, Building2Icon, CircleCheckIcon, FlagIcon } from 'lucide-react'
 
 import { GermanyFlag, UnitedKingdomFlag, UnitedStatesFlag, WylamMark } from '@/components/icons'
 import { Status } from '@/components/status'
@@ -34,9 +34,9 @@ export function StudioScene() {
     <div className="relative h-34 w-52">
       <Receipt number="Invoice 042" total="$2,400.00" className="absolute top-5 left-0 w-48">
         <p className="mt-1 flex items-center gap-1.5 text-xs whitespace-nowrap text-muted-foreground">
-          <RefreshCwIcon className="size-3.5 shrink-0 scene-ink" />
+          <FlagIcon className="size-3.5 shrink-0 scene-ink" />
           <span>
-            Monthly, Next <span className="font-medium text-foreground">Feb 14</span>
+            For <span className="font-medium text-foreground">Milestone 2</span>
           </span>
         </p>
       </Receipt>
@@ -80,7 +80,7 @@ export function HouseScene() {
           fill="none"
           stroke="currentColor"
           strokeWidth="1.5"
-          className="absolute top-0 right-0 h-25 w-6.5 scene-ink"
+          className="absolute top-0 right-0 h-25 w-6.5 overflow-visible scene-ink"
         >
           <path d="M0 14C16 14 8 42 26 42M-10 50H26M0 86C16 86 8 58 26 58" />
         </svg>

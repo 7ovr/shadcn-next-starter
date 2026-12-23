@@ -32,7 +32,7 @@ export function Integrations() {
   return (
     <Section id="integrations">
       <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
-        <div className="flex flex-col gap-8">
+        <div className="flex flex-col gap-8 lg:order-last">
           <SectionHeading
             sectionId="integrations"
             title={integrations.title}

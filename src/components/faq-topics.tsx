@@ -1,6 +1,14 @@
 'use client'
 
-import { SearchIcon, SearchXIcon, XIcon } from 'lucide-react'
+import {
+  BookOpenIcon,
+  CreditCardIcon,
+  type LucideIcon,
+  SearchIcon,
+  SearchXIcon,
+  UsersIcon,
+  XIcon,
+} from 'lucide-react'
 import { useEffect, useRef, useState } from 'react'
 
 import {
@@ -22,6 +30,13 @@ import type { FaqTopic } from '@/content/faq'
 import { faqId, searchTopics } from '@/lib/faq'
 import { richText } from '@/lib/rich-text'
 
+// A topic without an icon here simply shows its label.
+const ICONS: Partial<Record<string, LucideIcon>> = {
+  general: BookOpenIcon,
+  clients: UsersIcon,
+  billing: CreditCardIcon,
+}
+
 const topicIds = (topic: FaqTopic) => topic.items.map((item) => faqId(item.question))
 
 // Every answer is in the HTML once: the topics share one grid cell and only the current one shows.
@@ -36,8 +51,11 @@ export function FaqTopics({
   const [topic, setTopic] = useState(topics[0].id)
   // One open answer per topic, so each topic greets a visitor with its first.
   const [open, setOpen] = useState(() => topics.map((item) => topicIds(item)[0]))
+  // While searching, each topic opens its first match until the visitor chooses another.
+  const [chosen, setChosen] = useState<Partial<Record<string, string[]>>>({})
   const search = useRef<HTMLInputElement>(null)
 
+  const searching = query.trim() !== ''
   const results = searchTopics(topics, query)
   const total = results.reduce((sum, result) => sum + result.items.length, 0)
   const matches = results.filter((result) => result.items.length > 0)
@@ -61,7 +79,16 @@ export function FaqTopics({
     }
   }, [topics])
 
+  function searchFor(next: string) {
+    setQuery(next)
+    setChosen({})
+  }
+
   function toggle(changed: FaqTopic, next: string[]) {
+    if (searching) {
+      setChosen((answers) => ({ ...answers, [changed.id]: next }))
+      return
+    }
     const own = topicIds(changed)
     setOpen((ids) => [...ids.filter((id) => !own.includes(id)), ...next])
     // The open answer goes in the address, so it can be shared and Back returns to it.
@@ -71,13 +98,13 @@ export function FaqTopics({
   }
 
   function clearSearch() {
-    setQuery('')
+    searchFor('')
     search.current?.focus()
   }
 
   return (
     <Tabs value={current} onValueChange={(value) => setTopic(String(value))}>
-      <div className="mb-4 flex flex-col items-center gap-5 noscript:hidden">
+      <div className="mb-6 flex flex-col items-center gap-5 noscript:hidden">
         <div className="w-full max-w-md">
           <InputGroup>
             <InputGroupAddon>
@@ -86,9 +113,9 @@ export function FaqTopics({
             <InputGroupInput
               ref={search}
               value={query}
-              onChange={(event) => setQuery(event.target.value)}
+              onChange={(event) => searchFor(event.target.value)}
               onKeyDown={(event) => {
-                if (event.key === 'Escape') setQuery('')
+                if (event.key === 'Escape') searchFor('')
               }}
               enterKeyHint="search"
               autoComplete="off"
@@ -105,33 +132,45 @@ export function FaqTopics({
           </InputGroup>
         </div>
         <p role="status" className="sr-only">
-          {query.trim() && `${total} matching ${total === 1 ? 'question' : 'questions'}`}
+          {searching && `${total} matching ${total === 1 ? 'question' : 'questions'}`}
         </p>
         <TabsList aria-label="Topics">
-          {results.map((result) => (
-            <TabsTrigger
-              key={result.id}
-              value={result.id}
-              disabled={matches.length > 0 && result.items.length === 0}
-            >
-              <span className="px-2">{result.label}</span>
-            </TabsTrigger>
-          ))}
+          {results.map((result) => {
+            const Icon = ICONS[result.id]
+            return (
+              <TabsTrigger
+                key={result.id}
+                value={result.id}
+                disabled={matches.length > 0 && result.items.length === 0}
+              >
+                <span className="flex items-center gap-1.5 px-2 py-1">
+                  {Icon && <Icon aria-hidden="true" className="size-4" />}
+                  {result.label}
+                  {searching && result.items.length > 0 && (
+                    <span className="text-muted-foreground tabular-nums">
+                      {result.items.length}
+                    </span>
+                  )}
+                </span>
+              </TabsTrigger>
+            )
+          })}
         </TabsList>
       </div>
 
       {/* The height holds while a search shortens the list, so the page below stays put. */}
-      <div className="grid min-h-96 grid-cols-1 content-start sm:min-h-88">
+      <div className="grid min-h-96 grid-cols-1 content-start border-t">
         {results.map((result) => (
           <div
             key={result.id}
             data-current={result.id === current && matches.length > 0}
             className="invisible col-start-1 row-start-1 min-w-0 data-[current=true]:visible noscript:visible noscript:row-auto"
           >
-            <TabsContent keepMounted value={result.id} hidden={false}>
+            {/* The first question is already a stop for the keyboard, so the panel is not one too. */}
+            <TabsContent keepMounted value={result.id} hidden={false} tabIndex={-1}>
               <Accordion
                 hiddenUntilFound
-                value={open}
+                value={searching ? (chosen[result.id] ?? topicIds(result).slice(0, 1)) : open}
                 onValueChange={(next) => {
                   const own = topicIds(result)
                   toggle(
@@ -146,7 +185,7 @@ export function FaqTopics({
                     id={faqId(item.question)}
                     value={faqId(item.question)}
                   >
-                    <div className="py-2">
+                    <div className="py-3">
                       <AccordionTrigger>
                         <span className="-my-1 font-heading text-base font-semibold tracking-tight sm:-my-1.5 sm:text-lg">
                           {item.question}
@@ -154,7 +193,7 @@ export function FaqTopics({
                       </AccordionTrigger>
                     </div>
                     <AccordionContent>
-                      <p className="pb-3 text-base leading-relaxed text-pretty text-muted-foreground">
+                      <p className="pb-4 text-base leading-relaxed text-pretty text-muted-foreground">
                         {richText(item.answer)}
                       </p>
                     </AccordionContent>
@@ -173,7 +212,7 @@ export function FaqTopics({
                 </EmptyMedia>
                 <EmptyTitle>
                   <span className="wrap-anywhere">
-                    {empty.title} {query.trim()}
+                    {empty.title} “{query.trim()}”
                   </span>
                 </EmptyTitle>
                 <EmptyDescription>{richText(empty.hint)}</EmptyDescription>

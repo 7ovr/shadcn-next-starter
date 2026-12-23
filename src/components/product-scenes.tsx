@@ -63,19 +63,19 @@ export function ChangesScene() {
   return (
     <SceneFrame>
       <span className="flex flex-col gap-1.5">
-        <Request hours="6 h" title="Late Checkout" leading />
-        <Request hours="2 h" title="Map On Contact" />
+        <Request price="$540" title="Late Checkout" leading />
+        <Request price="$180" title="Map On Contact" />
       </span>
     </SceneFrame>
   )
 }
 
 function Request({
-  hours,
+  price,
   title,
   leading = false,
 }: {
-  hours: string
+  price: string
   title: string
   leading?: boolean
 }) {
@@ -92,7 +92,7 @@ function Request({
           leading ? 'bg-primary text-primary-foreground' : 'bg-muted',
         )}
       >
-        {hours}
+        {price}
       </span>
       {title}
     </span>

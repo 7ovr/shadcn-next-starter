@@ -170,7 +170,7 @@ export function ChangeScene() {
           </div>
           <div className="mt-4 space-y-3">
             <Comment person={people.signe}>Can guests ask for a late checkout?</Comment>
-            <Comment person={people.milan}>Yes, that is 6 hours. Shall we?</Comment>
+            <Comment person={people.milan}>Yes, 6 hours for $540. Shall we?</Comment>
           </div>
         </SceneCard>
         <SceneCard className="relative mx-auto -mt-4 flex w-fit -rotate-2 items-center gap-3 rounded-xl py-2 pr-2 pl-4 font-medium">
@@ -265,19 +265,19 @@ export function RecordScene() {
           </div>
           <div className="divide-y">
             <LogEntry
+              person={people.grace}
+              field="Invoice"
+              from="Draft"
+              to="Sent"
+              time="11:42 AM"
+            />
+            <LogEntry
               approved
               person={people.signe}
               field="Milestone"
               from="Sent"
               to="Approved"
-              time="11:42 AM"
-            />
-            <LogEntry
-              person={people.grace}
-              field="Invoice"
-              from="Draft"
-              to="Sent"
-              time="11:15 AM"
+              time="11:40 AM"
             />
             <LogEntry
               person={people.milan}

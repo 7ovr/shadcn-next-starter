@@ -141,6 +141,10 @@ test('the FAQ search finds answers in every topic and can be cleared', async ({ 
   await search.fill('refund')
   await expect(page.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true')
   await expect(questions(page)).toHaveCount(1)
+  await expect(questions(page).first()).toHaveAttribute('aria-expanded', 'true')
+
+  await search.fill('invoice')
+  await expect(page.getByRole('tab', { name: 'Billing 1' })).toBeVisible()
 
   await search.fill('zebra')
   await expect(questions(page)).toHaveCount(0)

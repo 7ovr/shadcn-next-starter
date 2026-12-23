@@ -17,7 +17,7 @@ export function Cta() {
             {cta.eyebrow}
           </SectionEyebrow>
           <SectionTitle sectionId="start">
-            {cta.title} <span className="text-primary">{cta.titleEmphasis}</span>
+            {cta.title} <span className="scene-ink">{cta.titleEmphasis}</span>
           </SectionTitle>
           <SectionDescription>{cta.description}</SectionDescription>
           <div className="mt-3">

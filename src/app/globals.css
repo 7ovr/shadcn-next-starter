@@ -156,6 +156,18 @@ a[href]:not(.sr-only) {
     color, background-color, border-color, box-shadow, opacity, transform, translate;
 }
 
+[data-slot="tabs-list"] {
+  height: auto;
+}
+
+[data-slot="input-group"] {
+  min-height: 44px;
+}
+
+[data-slot="input-group-control"] {
+  min-height: 42px;
+}
+
 body {
   padding: env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom)
     env(safe-area-inset-left);
@@ -188,18 +200,6 @@ header {
   .sr-only:focus {
     min-width: 44px;
     min-height: 44px;
-  }
-
-  [data-slot="tabs-list"] {
-    height: auto;
-  }
-
-  [data-slot="input-group"] {
-    min-height: 44px;
-  }
-
-  [data-slot="input-group-control"] {
-    min-height: 42px;
   }
 }
 

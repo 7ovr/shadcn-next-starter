@@ -162,6 +162,7 @@ export async function createOgImage({ title, eyebrow, description, cta }: OgImag
             lineHeight: 1.08,
             letterSpacing: -2.5,
             maxWidth: 1056,
+            whiteSpace: 'pre-wrap',
           }}
         >
           {title}

@@ -25,7 +25,7 @@ export const features = {
       scene: 'change',
       title: 'Extra Work, Priced First',
       description:
-        'A new request shows its hours, and work starts **only after the client approves**.',
+        'A new request shows its hours and price, and work starts **only after the client approves**.',
     },
     {
       scene: 'voice',
