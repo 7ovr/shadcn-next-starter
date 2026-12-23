@@ -4,30 +4,16 @@ type IconProps = SVGProps<SVGSVGElement>
 
 export type BrandMark = ComponentType<IconProps>
 
-// Three sheets for the three things Malham keeps together: built, approved and paid.
-const LOGO = (
-  <>
-    <path d="M12 2.5 21.5 7.8 12 13.1 2.5 7.8z" fill="#8B5CF6" />
-    <path d="M4.8 11.2 12 15.2l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" fill="#EC4899" />
-    <path d="M4.8 15.9 12 19.9l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" fill="#FB923C" />
-  </>
-)
-
-// The product's own mark, beside its name; replace the shapes in LOGO with yours.
-export function LogoMark(props: IconProps) {
-  return (
-    <svg viewBox="2 2 20 20" aria-hidden="true" focusable="false" {...props}>
-      {LOGO}
-    </svg>
-  )
-}
-
-// The same mark on a tile, for drawings.
+// The product's own mark; replace it with yours. Three sheets for what Malham keeps together: built, approved and paid.
 export function MalhamMark(props: IconProps) {
   return (
     <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false" {...props}>
-      <rect width="24" height="24" className="fill-foreground" />
-      <g transform="translate(4.2 3.9) scale(.65)">{LOGO}</g>
+      <rect width="24" height="24" fill="#8B5CF6" />
+      <g transform="translate(3.6 3.3) scale(.7)" className="fill-white dark:fill-black">
+        <path d="M12 2.5 21.5 7.8 12 13.1 2.5 7.8z" />
+        <path d="M4.8 11.2 12 15.2l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" />
+        <path d="M4.8 15.9 12 19.9l7.2-4 2.3 1.3-9.5 5.3-9.5-5.3z" />
+      </g>
     </svg>
   )
 }

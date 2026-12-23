@@ -1,4 +1,4 @@
-import { LogoMark } from '@/components/icons'
+import { MalhamMark } from '@/components/icons'
 import { SectionDescription, SectionEyebrow, SectionTitle } from '@/components/section'
 import { SectionActions } from '@/components/section-actions'
 import { UpgradeScene } from '@/components/upgrade-scene'
@@ -13,7 +13,7 @@ export function Cta() {
     >
       <div className="mx-auto grid max-w-6xl overflow-hidden rounded-3xl border bg-card p-2 text-card-foreground md:grid-cols-2">
         <div className="flex flex-col justify-center gap-5 px-5 py-8 sm:px-10 sm:py-14">
-          <SectionEyebrow mark={<LogoMark className="size-4 shrink-0" />}>
+          <SectionEyebrow mark={<MalhamMark className="size-5 shrink-0 rounded-md" />}>
             {cta.eyebrow}
           </SectionEyebrow>
           <SectionTitle sectionId="start">

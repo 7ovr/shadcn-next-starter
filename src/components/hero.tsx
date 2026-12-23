@@ -5,7 +5,7 @@ import {
   AlnmouthLogo,
   AmbleLogo,
   CrasterLogo,
-  LogoMark,
+  MalhamMark,
   OvinghamLogo,
   WylamLogo,
 } from '@/components/icons'
@@ -42,7 +42,7 @@ export function Hero() {
             href={hero.release.href}
             className="gap-2 rounded-md text-sm text-muted-foreground transition-colors hover:text-foreground focus-visible:ring-3 focus-visible:ring-ring/50 focus-visible:outline-none"
           >
-            <LogoMark className="size-4 shrink-0" />
+            <MalhamMark className="size-5 shrink-0 rounded-md" />
             <span>{richText(hero.release.text)}</span>
             <ChevronRightIcon aria-hidden="true" className="size-4 shrink-0" />
           </SiteLink>
