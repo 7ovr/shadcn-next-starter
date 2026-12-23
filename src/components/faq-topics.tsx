@@ -29,6 +29,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs'
 import type { FaqTopic } from '@/content/faq'
 import { faqId, searchTopics } from '@/lib/faq'
 import { richText } from '@/lib/rich-text'
+import { cn } from '@/lib/utils'
 
 // A topic without an icon here simply shows its label.
 const ICONS: Partial<Record<string, LucideIcon>> = {
@@ -144,7 +145,12 @@ export function FaqTopics({
                 disabled={matches.length > 0 && result.items.length === 0}
               >
                 <span className="flex items-center gap-1.5 px-2 py-1">
-                  {Icon && <Icon aria-hidden="true" className="size-4" />}
+                  {Icon && (
+                    <Icon
+                      aria-hidden="true"
+                      className={cn('size-4', searching && 'max-sm:hidden')}
+                    />
+                  )}
                   {result.label}
                   {searching && result.items.length > 0 && (
                     <span className="text-muted-foreground tabular-nums">
@@ -159,7 +165,7 @@ export function FaqTopics({
       </div>
 
       {/* The height holds while a search shortens the list, so the page below stays put. */}
-      <div className="grid min-h-96 grid-cols-1 content-start border-t">
+      <div className="grid min-h-96 grid-cols-1 content-start border-t noscript:mt-10 noscript:divide-y">
         {results.map((result) => (
           <div
             key={result.id}
