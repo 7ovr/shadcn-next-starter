@@ -11,7 +11,7 @@ import signeAaberg from '@/content/images/people/signe-aaberg.webp'
 import sophieLaurent from '@/content/images/people/sophie-laurent.webp'
 import yuiSakamoto from '@/content/images/people/yui-sakamoto.webp'
 
-export type Person = { name: string; role: string; photo: StaticImageData }
+export type Person = { name: string; role: string; company?: string; photo: StaticImageData }
 
 export const people = {
   // Wylam, the studio in the drawings.
@@ -20,11 +20,21 @@ export const people = {
   ines: { name: 'Ines Castellano', role: 'Design Lead', photo: inesCastellano },
   // Byrness House, their client.
   signe: { name: 'Signe Aaberg', role: 'Client', photo: signeAaberg },
-  // The people who are quoted.
-  emily: { name: 'Emily Carver', role: 'Co-Founder and CEO', photo: emilyCarver },
-  yui: { name: 'Yui Sakamoto', role: 'Head of Design', photo: yuiSakamoto },
-  daniel: { name: 'Daniel Reyes', role: 'Head of Product', photo: danielReyes },
-  leyla: { name: 'Leyla Aksoy', role: 'Product Designer', photo: leylaAksoy },
-  sophie: { name: 'Sophie Laurent', role: 'Head of Marketing', photo: sophieLaurent },
-  niamh: { name: 'Niamh Gallagher', role: 'Head of Design', photo: niamhGallagher },
+  // The people who are quoted, from the companies in the hero and one client.
+  emily: { name: 'Emily Carver', role: 'Co-Founder', company: 'Alnmouth', photo: emilyCarver },
+  yui: { name: 'Yui Sakamoto', role: 'Head of Design', company: 'Amble', photo: yuiSakamoto },
+  daniel: { name: 'Daniel Reyes', role: 'Head of Product', company: 'Craster', photo: danielReyes },
+  leyla: { name: 'Leyla Aksoy', role: 'Product Designer', company: 'Ovingham', photo: leylaAksoy },
+  sophie: {
+    name: 'Sophie Laurent',
+    role: 'Marketing Lead',
+    company: 'Hepple Tea',
+    photo: sophieLaurent,
+  },
+  niamh: {
+    name: 'Niamh Gallagher',
+    role: 'Head of Design',
+    company: 'Craster',
+    photo: niamhGallagher,
+  },
 } satisfies Record<string, Person>

@@ -1,8 +1,6 @@
-import { StarIcon } from 'lucide-react'
-
 import { PersonPhoto } from '@/components/person-photo'
 import { Section, SectionHeading } from '@/components/section'
-import { Status } from '@/components/status'
+import { RatingStar } from '@/components/status'
 import { testimonials } from '@/content/testimonials'
 import { richText } from '@/lib/rich-text'
 
@@ -19,12 +17,13 @@ export function Testimonials() {
                 <span className="block font-heading text-lg leading-tight font-semibold">
                   {person.name}
                 </span>
-                <span className="mt-1 block text-sm text-muted-foreground">{person.role}</span>
+                <span className="mt-1 block text-sm text-muted-foreground">
+                  {person.role}
+                  {person.company && `, ${person.company}`}
+                </span>
               </span>
               <span className="flex items-center gap-1.5 font-medium tabular-nums">
-                <Status tone="warning">
-                  <StarIcon aria-hidden="true" className="size-4 fill-current" />
-                </Status>
+                <RatingStar />
                 <span className="sr-only">Rated </span>
                 {rating}
                 <span className="sr-only"> out of 5</span>

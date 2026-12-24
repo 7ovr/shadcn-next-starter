@@ -156,6 +156,15 @@ a[href]:not(.sr-only) {
     color, background-color, border-color, box-shadow, opacity, transform, translate;
 }
 
+/* A filled button reaches its own edge, so it lines up with the text above and below it. */
+[data-slot="button"].border-transparent {
+  background-clip: border-box;
+}
+
+[data-slot="accordion-trigger"] {
+  border-inline-width: 0;
+}
+
 [data-slot="tabs-list"] {
   height: auto;
 }

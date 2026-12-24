@@ -17,7 +17,7 @@ export function Scene({
       data-nosnippet
       className={cn(
         '@container flex h-80 w-full items-center justify-center overflow-clip scene-backdrop text-sm text-card-foreground lining-nums',
-        !flush && 'rounded-2xl border',
+        !flush && 'rounded-3xl border',
         className,
       )}
     >

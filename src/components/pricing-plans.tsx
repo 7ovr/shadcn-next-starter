@@ -52,7 +52,7 @@ export function PricingPlans({
           </div>
         </div>
       </div>
-      <div className="mx-auto mt-14 grid max-w-md gap-6 lg:max-w-none lg:grid-cols-3">
+      <div className="mt-14 grid gap-6 lg:grid-cols-3">
         {plans.map(({ plan, drawing }) => (
           <PlanCard key={plan.name} plan={plan} billing={billing}>
             {drawing}
@@ -63,7 +63,7 @@ export function PricingPlans({
   )
 }
 
-// Each card takes five shared rows, so prices, drawings and buttons line up across all three.
+// Each card takes five shared rows, so prices, drawings and buttons line up across all three; on a tablet the drawing stands beside the rest.
 function PlanCard({
   plan,
   billing,
@@ -78,8 +78,8 @@ function PlanCard({
   return (
     <article
       className={cn(
-        'flex flex-col gap-6 rounded-3xl border bg-card p-6 lg:row-span-5 lg:grid lg:grid-rows-subgrid',
-        plan.recommended && 'border-transparent ring-2 ring-primary',
+        'flex flex-col gap-6 rounded-3xl border bg-card p-6 md:max-lg:grid md:max-lg:grid-cols-2 md:max-lg:gap-x-10 lg:row-span-5 lg:grid lg:grid-rows-subgrid',
+        plan.recommended && 'border-primary inset-ring inset-ring-primary',
       )}
     >
       <div className="flex flex-col gap-1">
@@ -97,7 +97,7 @@ function PlanCard({
       <PlanPrice plan={plan} billing={billing} />
       <div
         className={cn(
-          '@container relative flex aspect-16/10 items-center justify-center overflow-hidden rounded-2xl border scene-backdrop text-card-foreground',
+          '@container relative flex aspect-16/10 items-center justify-center overflow-hidden rounded-2xl border scene-backdrop text-card-foreground md:max-lg:col-start-2 md:max-lg:row-span-4 md:max-lg:row-start-1 md:max-lg:aspect-auto',
           saving > 0 && 'pb-9',
         )}
       >

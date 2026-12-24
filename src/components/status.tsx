@@ -1,4 +1,4 @@
-import { CheckIcon } from 'lucide-react'
+import { CheckIcon, StarIcon } from 'lucide-react'
 
 import { cn } from '@/lib/utils'
 
@@ -35,6 +35,16 @@ export function Status({
     <span
       className={cn('inline-flex', TEXT[tone], soft && SOFT[tone], edge && EDGE[tone], className)}
       {...props}
+    />
+  )
+}
+
+// Brighter than amber text may be, because the number beside it carries the meaning.
+export function RatingStar() {
+  return (
+    <StarIcon
+      aria-hidden="true"
+      className="size-4 fill-current text-amber-500 dark:text-amber-400"
     />
   )
 }

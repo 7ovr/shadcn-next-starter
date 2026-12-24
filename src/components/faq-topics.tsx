@@ -144,7 +144,7 @@ export function FaqTopics({
                 value={result.id}
                 disabled={matches.length > 0 && result.items.length === 0}
               >
-                <span className="flex items-center gap-1.5 px-2 py-1">
+                <span className="flex items-center gap-1.5 px-1 py-1 sm:px-2">
                   {Icon && (
                     <Icon
                       aria-hidden="true"

@@ -38,7 +38,7 @@ export function SectionTitle({
   return (
     <h2
       id={titleIdFor(sectionId)}
-      className="font-heading text-3xl font-semibold tracking-tight text-balance sm:text-5xl"
+      className="font-heading text-3xl font-semibold tracking-tight text-balance wrap-anywhere sm:text-5xl"
     >
       {children}
     </h2>

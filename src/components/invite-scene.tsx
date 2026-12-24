@@ -8,8 +8,8 @@ import { type Person, people } from '@/content/people'
 
 export function InviteScene() {
   return (
-    <Scene className="lg:h-full">
-      <div className="w-88">
+    <Scene className="sm:h-96 lg:h-full">
+      <div className="w-86">
         <SceneCard className="px-5 pt-4 pb-10">
           <div className="flex items-center gap-3 border-b pb-4">
             <WylamMark className="size-11 rounded-xl" />
@@ -21,7 +21,7 @@ export function InviteScene() {
           <Member person={people.grace} />
           <Member person={people.milan} />
         </SceneCard>
-        <SceneCard className="relative mx-1 -mt-8 translate-x-4 -rotate-2 px-4">
+        <SceneCard className="relative mx-1 -mt-8 translate-x-3 -rotate-2 px-4">
           <Member person={people.ines} pending />
         </SceneCard>
       </div>

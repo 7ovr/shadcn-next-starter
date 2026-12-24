@@ -10,7 +10,7 @@ import { clientAccess } from '@/content/client-access'
 export function ClientAccess() {
   return (
     <Section id="client-access">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
+      <div className="grid gap-12 lg:grid-cols-2 lg:gap-16">
         <div className="flex flex-col items-start">
           <SectionHeading
             sectionId="client-access"

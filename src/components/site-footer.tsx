@@ -49,7 +49,8 @@ export function SiteFooter() {
         </div>
         <div className="flex flex-col-reverse items-start justify-between gap-4 border-t py-6 sm:flex-row sm:items-center">
           <p className="text-sm text-muted-foreground">{footer.legal}</p>
-          <div className="flex flex-wrap items-center gap-1 text-muted-foreground">
+          {/* On touch the icons sit in 44px boxes, so the row moves out until the first icon meets the edge. */}
+          <div className="flex flex-wrap items-center gap-1 text-muted-foreground max-sm:-ml-3.5">
             {SOCIAL.map(({ name, href, Mark }) => (
               <ButtonLink
                 key={name}

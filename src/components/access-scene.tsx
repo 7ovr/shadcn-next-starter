@@ -8,7 +8,7 @@ import { cn } from '@/lib/utils'
 
 export function AccessScene() {
   return (
-    <Scene className="sm:h-104">
+    <Scene className="sm:h-104 lg:h-full">
       <div className="relative w-90 rounded-2xl border bg-card scene-lift">
         <div className="grid grid-cols-3 items-center rounded-t-2xl border-b scene-tint px-4 py-3.5">
           <div className="flex flex-col items-start gap-2">

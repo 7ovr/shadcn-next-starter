@@ -12,7 +12,7 @@ export function UpgradeScene() {
   const [current, next] = plans
 
   return (
-    <Scene className="h-72 sm:h-80 md:h-full md:min-h-96">
+    <Scene className="h-72 rounded-2xl sm:h-88 lg:h-full lg:min-h-96">
       <div className="relative w-94 pb-15 @max-sm:scale-90">
         <div className="absolute inset-x-1 bottom-1 flex h-36 -rotate-3 items-end justify-between rounded-2xl border border-primary/15 scene-tint px-5 pb-4 font-medium scene-lift">
           <span>{current.name}</span>

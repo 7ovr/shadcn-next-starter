@@ -45,13 +45,14 @@ export function Integrations() {
         </div>
 
         {/* The grid's own background shows through one-pixel gaps, so every line is drawn exactly once. */}
-        <ul className="grid aspect-square grid-cols-3 grid-rows-3 gap-px overflow-hidden rounded-2xl border bg-border sm:aspect-5/4">
+        <ul className="grid aspect-square grid-cols-3 grid-rows-3 gap-px overflow-hidden rounded-3xl border bg-border sm:aspect-5/4">
           {tools.slice(0, 4).map((item) => (
             <ToolCell key={item.tool} {...item} />
           ))}
           <li className="grid bg-background">
             <span className="flex flex-col items-center justify-center gap-2 scene-glow text-center sm:gap-3">
-              <MalhamMark className="size-11 shrink-0 rounded-xl shadow-sm sm:size-12" />
+              {/* Larger than the tools around it, yet its name stays on their line. */}
+              <MalhamMark className="-my-1.5 size-11 shrink-0 rounded-xl shadow-sm sm:size-12" />
               <span className="flex flex-col">
                 <span className="font-heading text-sm font-semibold">{siteConfig.name}</span>
                 <span className="text-xs whitespace-nowrap text-muted-foreground">
