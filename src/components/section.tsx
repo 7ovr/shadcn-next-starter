@@ -1,48 +1,44 @@
-import { Eyebrow, type EyebrowProps } from '@/components/eyebrow'
-import { withInlineCode } from '@/lib/inline-code'
+import { richText } from '@/lib/rich-text'
 import { cn } from '@/lib/utils'
 
 function titleIdFor(sectionId: string) {
   return `${sectionId}-title`
 }
 
-// Every section shares one padding and is labelled by its h2, whose id comes from the section's own.
-export function Section({
-  id,
-  className,
-  children,
-}: {
-  id: string
-  className?: string
-  children: React.ReactNode
-}) {
+// Every section shares one padding and one width, and is labelled by its h2, whose id comes from the section's own.
+export function Section({ id, children }: { id: string; children: React.ReactNode }) {
   return (
     <section
       id={id}
       aria-labelledby={titleIdFor(id)}
-      className={cn('px-4 py-20 sm:px-6 sm:py-24', className)}
+      className="px-4 py-16 text-pretty sm:px-6 sm:py-24"
     >
-      {children}
+      <div className="mx-auto w-full max-w-6xl">{children}</div>
     </section>
+  )
+}
+
+// The line above a heading: a coloured mark and a few words.
+export function SectionEyebrow({ mark, children }: { mark: React.ReactNode; children: string }) {
+  return (
+    <p className="flex items-center gap-2 text-sm text-muted-foreground">
+      {mark}
+      <span>{richText(children)}</span>
+    </p>
   )
 }
 
 export function SectionTitle({
   sectionId,
-  className,
   children,
 }: {
   sectionId: string
-  className?: string
   children: React.ReactNode
 }) {
   return (
     <h2
       id={titleIdFor(sectionId)}
-      className={cn(
-        'font-heading text-3xl font-bold tracking-tight text-balance sm:text-4xl',
-        className,
-      )}
+      className="font-heading text-3xl font-semibold tracking-tight text-balance wrap-anywhere sm:text-5xl"
     >
       {children}
     </h2>
@@ -50,7 +46,7 @@ export function SectionTitle({
 }
 
 export function SectionDescription({ children }: { children: string }) {
-  return <p className="text-pretty text-muted-foreground sm:text-lg">{withInlineCode(children)}</p>
+  return <p className="text-base text-muted-foreground sm:text-lg">{richText(children)}</p>
 }
 
 export function SectionHeading({
@@ -58,28 +54,24 @@ export function SectionHeading({
   eyebrow,
   title,
   description,
-  align = 'center',
-  children,
+  align = 'start',
 }: {
   sectionId: string
-  eyebrow: EyebrowProps
+  eyebrow?: React.ReactNode
   title: string
-  description: string
+  description?: string
   align?: 'center' | 'start'
-  // Anything that belongs under the description, such as a row of links.
-  children?: React.ReactNode
 }) {
   return (
     <div
       className={cn(
-        'flex reveal flex-col gap-4',
-        align === 'center' ? 'mx-auto max-w-2xl items-center text-center' : 'items-start',
+        'flex max-w-2xl reveal flex-col gap-4',
+        align === 'center' && 'mx-auto items-center text-center text-balance',
       )}
     >
-      <Eyebrow {...eyebrow} />
+      {eyebrow}
       <SectionTitle sectionId={sectionId}>{title}</SectionTitle>
-      <SectionDescription>{description}</SectionDescription>
-      {children}
+      {description && <SectionDescription>{description}</SectionDescription>}
     </div>
   )
 }

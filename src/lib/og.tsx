@@ -3,6 +3,7 @@ import { join } from 'node:path'
 
 import { ImageResponse } from 'next/og'
 
+import { siteConfig } from '@/config/site'
 import { getSiteUrl } from '@/lib/site-url'
 import { readRootTokens, toHex } from '@/lib/theme-tokens'
 
@@ -10,7 +11,7 @@ export const OG_SIZE = { width: 1200, height: 630 }
 export const OG_CONTENT_TYPE = 'image/png'
 
 // The card's typeface. A preset that changes the font in src/app/layout.tsx needs it changed here too.
-const FONT = 'Oxanium'
+const FONT = 'Outfit'
 
 // The light theme of preset b4Wm, for a token that is missing or cannot be converted.
 const FALLBACK = {
@@ -91,14 +92,12 @@ let fontsPromise: Promise<LoadedFont[]> | null = null
 function getFonts(): Promise<LoadedFont[]> {
   fontsPromise ??= (async () => {
     try {
-      const [heading, brand, regular] = await Promise.all([
+      const [heading, regular] = await Promise.all([
         loadGoogleFont(FONT, 700),
-        loadGoogleFont('Syne', 700),
         loadGoogleFont(FONT, 400),
       ])
       return [
         { name: FONT, data: heading, weight: 700, style: 'normal' },
-        { name: 'Syne', data: brand, weight: 700, style: 'normal' },
         { name: FONT, data: regular, weight: 400, style: 'normal' },
       ] satisfies LoadedFont[]
     } catch {
@@ -113,7 +112,7 @@ function getFonts(): Promise<LoadedFont[]> {
 let markPromise: Promise<string> | null = null
 
 function getMark(): Promise<string> {
-  markPromise ??= readFile(join(process.cwd(), 'public', 'brand', '7ovr-mark.svg')).then(
+  markPromise ??= readFile(join(process.cwd(), 'public', 'brand', 'mark.svg')).then(
     (svg) => `data:image/svg+xml;base64,${svg.toString('base64')}`,
   )
   return markPromise
@@ -145,20 +144,9 @@ export async function createOgImage({ title, eyebrow, description, cta }: OgImag
         color: palette.foreground,
       }}
     >
-      {/* The mark, oversized and faint, so the card reads as 7Ovr even at timeline size. */}
-      <img
-        src={mark}
-        width={520}
-        height={520}
-        alt=""
-        style={{ position: 'absolute', top: 120, right: -110, opacity: 0.06 }}
-      />
-
       <div style={{ display: 'flex', alignItems: 'center', gap: 18 }}>
-        <img src={mark} width={40} height={40} alt="" />
-        <span style={{ fontFamily: 'Syne', fontWeight: 700, fontSize: 34 }}>7Ovr</span>
-        <span style={{ fontSize: 30, color: palette.border }}>/</span>
-        <span style={{ fontWeight: 400, fontSize: 28, color: palette.muted }}>Landing</span>
+        <img src={mark} width={56} height={56} alt="" style={{ borderRadius: 14 }} />
+        <span style={{ fontWeight: 700, fontSize: 38, letterSpacing: -1 }}>{siteConfig.name}</span>
       </div>
 
       <div style={{ display: 'flex', flexDirection: 'column', gap: 20 }}>
@@ -174,6 +162,7 @@ export async function createOgImage({ title, eyebrow, description, cta }: OgImag
             lineHeight: 1.08,
             letterSpacing: -2.5,
             maxWidth: 1056,
+            whiteSpace: 'pre-wrap',
           }}
         >
           {title}

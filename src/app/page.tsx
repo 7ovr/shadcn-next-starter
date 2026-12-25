@@ -1,11 +1,12 @@
-import { Agents } from '@/components/agents'
-import { AppStarter } from '@/components/app-starter'
+import { ClientAccess } from '@/components/client-access'
 import { Cta } from '@/components/cta'
 import { Faq } from '@/components/faq'
 import { Features } from '@/components/features'
 import { Hero } from '@/components/hero'
-import { Stack } from '@/components/stack'
-import { Steps } from '@/components/steps'
+import { HowItWorks } from '@/components/how-it-works'
+import { Integrations } from '@/components/integrations'
+import { Pricing } from '@/components/pricing'
+import { Testimonials } from '@/components/testimonials'
 import { createMetadata } from '@/lib/metadata'
 
 export const metadata = createMetadata({ path: '/' })
@@ -14,11 +15,12 @@ export default function Home() {
   return (
     <>
       <Hero />
-      <Stack />
+      <HowItWorks />
       <Features />
-      <Steps />
-      <Agents />
-      <AppStarter />
+      <ClientAccess />
+      <Integrations />
+      <Testimonials />
+      <Pricing />
       <Faq />
       <Cta />
     </>

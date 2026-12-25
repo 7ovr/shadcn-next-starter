@@ -1,4 +1,6 @@
-import { expect, test } from '@playwright/test'
+import { type Page, expect, test } from '@playwright/test'
+
+import { siteConfig } from '@/config/site'
 
 for (const width of [320, 390]) {
   test(`the menu label stays clear of its close button at ${width}px`, async ({ page }) => {
@@ -6,7 +8,7 @@ for (const width of [320, 390]) {
     await page.goto('/')
     await page.getByRole('button', { name: 'Open Menu' }).click()
     const menu = page.getByRole('dialog', { name: 'Menu', exact: true })
-    const label = await menu.getByText('Landing', { exact: true }).boundingBox()
+    const label = await menu.getByText(siteConfig.name, { exact: true }).boundingBox()
     const close = await menu.getByRole('button', { name: 'Close', exact: true }).boundingBox()
     expect(label).not.toBeNull()
     expect(close).not.toBeNull()
@@ -59,31 +61,17 @@ test('controls only transition explicit properties', async ({ page }) => {
   expect(await broad()).toEqual([])
 })
 
-test('a keyboard control pauses and resumes every decorative loop', async ({ page }) => {
+test('nothing on the page keeps moving by itself', async ({ page }) => {
   await page.goto('/')
-  const toggle = page.getByRole('button', { name: 'Pause Animations' })
-  await toggle.focus()
-  await page.keyboard.press('Enter')
-  await expect(page.getByRole('button', { name: 'Resume Animations' })).toHaveAttribute(
-    'aria-pressed',
-    'true',
+  const loops = await page.evaluate(
+    () =>
+      document
+        .getAnimations()
+        .filter(
+          (animation) => animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY,
+        ).length,
   )
-
-  const runningLoops = () =>
-    page.evaluate(
-      () =>
-        document
-          .getAnimations()
-          .filter(
-            (animation) =>
-              animation.effect?.getTiming().iterations === Number.POSITIVE_INFINITY &&
-              animation.playState === 'running',
-          ).length,
-    )
-  await expect.poll(runningLoops).toBe(0)
-  await page.keyboard.press('Enter')
-  await expect(toggle).toHaveAttribute('aria-pressed', 'false')
-  await expect.poll(runningLoops).toBeGreaterThan(0)
+  expect(loops).toBe(0)
 })
 
 test('reduced motion stops animation without hiding meaningful content', async ({ page }) => {
@@ -96,7 +84,6 @@ test('reduced motion stops animation without hiding meaningful content', async (
     ),
   ).toBe(0)
   await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
-  await expect(page.getByRole('button', { name: 'Pause Animations' })).toBeHidden()
 })
 
 test('the theme shortcut is scoped to its focused control', async ({ page }) => {
@@ -122,20 +109,47 @@ test('the browser theme color follows a manual theme change', async ({ page }) =
   await expect.poll(colors).not.toEqual(initial)
 })
 
-test('commands stay verbatim when browser translation is enabled', async ({ page }) => {
-  await page.goto('/')
-  await expect(page.locator('code').first()).toHaveAttribute('translate', 'no')
-})
+const questions = (page: Page) => page.locator('#faq [data-slot="accordion-trigger"]:visible')
 
 test('an expanded FAQ can be shared and restored with Back', async ({ page }) => {
   await page.goto('/')
-  const questions = page.locator('#faq').getByRole('button')
-  await questions.nth(1).click()
-  const sharedUrl = page.url()
-  expect(new URL(sharedUrl).hash).toContain('#faq-')
+  await questions(page).nth(1).click()
+  expect(new URL(page.url()).hash).toContain('#faq-')
   await page.reload()
-  await expect(questions.nth(1)).toHaveAttribute('aria-expanded', 'true')
-  await questions.nth(2).click()
+  await expect(questions(page).nth(1)).toHaveAttribute('aria-expanded', 'true')
+  await questions(page).nth(2).click()
   await page.goBack()
-  await expect(questions.nth(1)).toHaveAttribute('aria-expanded', 'true')
+  await expect(questions(page).nth(1)).toHaveAttribute('aria-expanded', 'true')
+})
+
+test('a link to a question opens the topic it belongs to', async ({ page }) => {
+  await page.goto('/')
+  await page.getByRole('tab', { name: 'Billing' }).click()
+  await questions(page).nth(1).click()
+  const question = await questions(page).nth(1).textContent()
+  await page.reload()
+  await expect(page.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true')
+  await expect(page.getByRole('button', { name: question ?? '' })).toHaveAttribute(
+    'aria-expanded',
+    'true',
+  )
+})
+
+test('the FAQ search finds answers in every topic and can be cleared', async ({ page }) => {
+  await page.goto('/')
+  const search = page.getByRole('textbox', { name: 'Search Questions' })
+  await search.fill('refund')
+  await expect(page.getByRole('tab', { name: 'Billing' })).toHaveAttribute('aria-selected', 'true')
+  await expect(questions(page)).toHaveCount(1)
+  await expect(questions(page).first()).toHaveAttribute('aria-expanded', 'true')
+
+  await search.fill('invoice')
+  await expect(page.getByRole('tab', { name: 'Billing 1' })).toBeVisible()
+
+  await search.fill('zebra')
+  await expect(questions(page)).toHaveCount(0)
+  // The field and the empty state both offer to clear it; either one hands the focus back.
+  await page.getByRole('button', { name: 'Clear Search' }).last().click()
+  await expect(search).toBeFocused()
+  await expect(questions(page)).toHaveCount(4)
 })

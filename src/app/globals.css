@@ -151,9 +151,30 @@ a[href]:not(.sr-only) {
   scroll-margin-top: 6rem;
 }
 
-:where(button, [data-slot="button"]) {
+:where(button, [data-slot="button"], [data-slot="navigation-menu-link"]) {
   transition-property:
     color, background-color, border-color, box-shadow, opacity, transform, translate;
+}
+
+/* A filled button reaches its own edge, so it lines up with the text above and below it. */
+[data-slot="button"].border-transparent {
+  background-clip: border-box;
+}
+
+[data-slot="accordion-trigger"] {
+  border-inline-width: 0;
+}
+
+[data-slot="tabs-list"] {
+  height: auto;
+}
+
+[data-slot="input-group"] {
+  min-height: 44px;
+}
+
+[data-slot="input-group-control"] {
+  min-height: 42px;
 }
 
 body {
@@ -191,18 +212,18 @@ header {
   }
 }
 
+/* A phone or tablet zooms the page when a focused field has smaller text than this. */
+@media (pointer: coarse) {
+  input,
+  textarea {
+    font-size: 1rem;
+  }
+}
+
 @media (pointer: fine) {
   html {
     overscroll-behavior: none;
   }
-}
-
-html[data-motion-paused] {
-  --ambient-motion-state: paused;
-}
-
-html[data-motion-paused] :is(.shimmer, .animate-caret-blink) {
-  animation-play-state: paused;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -231,25 +252,9 @@ html[data-motion-paused] :is(.shimmer, .animate-caret-blink) {
   }
 }
 
-@media (scripting: none) {
-  html {
-    --ambient-motion-state: paused;
-  }
-
-  [data-motion-control] {
-    display: none;
-  }
-
-  :is(.shimmer, .animate-caret-blink) {
-    animation-play-state: paused;
-  }
-}
-
 @theme {
   --animate-rise: rise 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
   --animate-rise-fade: rise-fade 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
-  --animate-float: float 7s ease-in-out infinite var(--ambient-motion-state, running);
-  --animate-marquee: marquee 60s linear infinite var(--ambient-motion-state, running);
 }
 
 /* Rises and sharpens into place without fading, so the text is never transparent. */
@@ -275,59 +280,6 @@ html[data-motion-paused] :is(.shimmer, .animate-caret-blink) {
   }
 }
 
-@keyframes float {
-  50% {
-    transform: translateY(-0.5rem);
-  }
-}
-
-/* Each list moves by its own width, so the copy that follows it takes its place seamlessly. */
-@keyframes marquee {
-  to {
-    transform: translateX(-100%);
-  }
-}
-
-/* From a bare bar at the top of the page to the glass it has everywhere else. */
-@keyframes unglass {
-  from {
-    translate: none;
-    border-color: transparent;
-    background-color: transparent;
-    backdrop-filter: none;
-    box-shadow: none;
-  }
-}
-
-@utility bg-glow {
-  background-image: radial-gradient(
-    closest-side,
-    color-mix(in oklab, var(--color-foreground) 8%, transparent),
-    transparent
-  );
-}
-
-/* The header floats down as frosted glass once the page scrolls; without scroll timelines it always floats. */
-@utility header-glass {
-  translate: 0 0.5rem;
-  border-color: color-mix(in oklab, var(--color-foreground) 10%, transparent);
-  background-color: color-mix(in oklab, var(--color-background) 60%, transparent);
-  backdrop-filter: blur(16px) saturate(1.8);
-  box-shadow:
-    var(--shadow-lg),
-    inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 6%, transparent);
-
-  @supports (animation-timeline: scroll()) {
-    animation: unglass linear both;
-    animation-timeline: scroll();
-    animation-range: 0 4rem;
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    translate: none;
-  }
-}
-
 /* Rises into view on scroll; without scroll timelines, or with reduced motion, it is simply there. */
 @utility reveal {
   @media (prefers-reduced-motion: no-preference) {
@@ -339,228 +291,122 @@ html[data-motion-paused] :is(.shimmer, .animate-caret-blink) {
   }
 }
 
-/* Illustrations: calm loops for the decorative mockups. Each element's own style is the finished frame, which reduced motion keeps. */
-
-@theme {
-  --animate-swap: swap 10s linear infinite var(--ambient-motion-state, running);
-  --animate-wave: wave 4s ease-in-out infinite backwards var(--ambient-motion-state, running);
-  --animate-hop-rows: hop-rows 8s cubic-bezier(0.16, 1, 0.3, 1) infinite
-    var(--ambient-motion-state, running);
-  --animate-gauge: gauge 5s cubic-bezier(0.16, 1, 0.3, 1) infinite
-    var(--ambient-motion-state, running);
-  --animate-switch-knob: switch-knob 6s cubic-bezier(0.16, 1, 0.3, 1) infinite
-    var(--ambient-motion-state, running);
-  --animate-switch-track: switch-track 6s cubic-bezier(0.16, 1, 0.3, 1) infinite
-    var(--ambient-motion-state, running);
-  --animate-press: press 4s ease-in-out infinite var(--ambient-motion-state, running);
-  --animate-beacon: beacon 2.4s cubic-bezier(0, 0, 0.2, 1) infinite
-    var(--ambient-motion-state, running);
-  --animate-tick-1: tick-1 8s ease-out infinite var(--ambient-motion-state, running);
-  --animate-tick-2: tick-2 8s ease-out infinite var(--ambient-motion-state, running);
-  --animate-tick-3: tick-3 8s ease-out infinite var(--ambient-motion-state, running);
-}
-
-/* Items stacked in one cell take turns: each shows for a fifth of the loop, so delays two seconds apart share it. */
-@keyframes swap {
-  0% {
-    opacity: 0;
-  }
-  4%,
-  18% {
-    opacity: 1;
-  }
-  22%,
-  100% {
-    opacity: 0;
+@keyframes scroll-drift {
+  to {
+    transform: translateY(var(--drift));
   }
 }
 
-/* A highlight rolls along a row; before its turn each item waits dimmed. */
-@keyframes wave {
-  0%,
-  60%,
-  100% {
-    opacity: 0.5;
-    transform: none;
-  }
-  30% {
-    opacity: 1;
-    transform: scale(1.08);
-  }
-}
-
-/* A highlight walks down four 1.5rem rows. */
-@keyframes hop-rows {
-  0%,
-  20%,
-  100% {
-    transform: none;
-  }
-  25%,
-  45% {
-    transform: translateY(1.5rem);
-  }
-  50%,
-  70% {
-    transform: translateY(3rem);
-  }
-  75%,
-  95% {
-    transform: translateY(4.5rem);
-  }
-}
-
-/* A score ring fills from empty, holds full, then drains before the next run. */
-@keyframes gauge {
-  0%,
-  100% {
-    stroke-dashoffset: 100;
-  }
-  35%,
-  90% {
-    stroke-dashoffset: 0;
-  }
-}
-
-/* The JavaScript switch flips on for a moment, then back off. */
-@keyframes switch-knob {
-  0%,
-  12%,
-  100% {
-    transform: translateX(0.75rem);
-  }
-  22%,
-  88% {
-    transform: none;
-  }
-}
-
-@keyframes switch-track {
-  0%,
-  12%,
-  100% {
-    opacity: 1;
-  }
-  22%,
-  88% {
-    opacity: 0;
-  }
-}
-
-@keyframes press {
-  0%,
-  70%,
-  100% {
-    transform: none;
-  }
-  80% {
-    transform: scale(0.95);
-  }
-}
-
-@keyframes beacon {
-  0% {
-    opacity: 0.6;
-    transform: none;
-  }
-  70%,
-  100% {
-    opacity: 0;
-    transform: scale(1.6);
-  }
-}
-
-/* Each step rises on its own cue and all of them fade out together, so the loop never shows a reset. */
-@keyframes tick-1 {
-  0%,
-  10% {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  15%,
-  88% {
-    opacity: 1;
-    transform: none;
-  }
-  95%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes tick-2 {
-  0%,
-  30% {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  35%,
-  88% {
-    opacity: 1;
-    transform: none;
-  }
-  95%,
-  100% {
-    opacity: 0;
-  }
-}
-
-@keyframes tick-3 {
-  0%,
-  50% {
-    opacity: 0;
-    transform: translateY(0.5rem);
-  }
-  55%,
-  88% {
-    opacity: 1;
-    transform: none;
-  }
-  95%,
-  100% {
-    opacity: 0;
-  }
-}
-
-/* The inverse theme covers the right half and its edge sways, so one card shows both themes. */
-@keyframes split {
-  0%,
-  100% {
-    clip-path: inset(0 0 0 50%);
-  }
-  25% {
-    clip-path: inset(0 0 0 36%);
-  }
-  75% {
-    clip-path: inset(0 0 0 64%);
-  }
-}
-
-@keyframes split-line {
-  0%,
-  100% {
-    translate: 50% 0;
-  }
-  25% {
-    translate: 36% 0;
-  }
-  75% {
-    translate: 64% 0;
-  }
-}
-
-@utility theme-split {
-  clip-path: inset(0 0 0 50%);
+/* Floats up by its own distance as the first screen scrolls away; the number is on the spacing scale. */
+@utility drift-* {
+  --drift: calc(var(--spacing) * --value(integer) * -1);
 
   @media (prefers-reduced-motion: no-preference) {
-    animation: split 8s ease-in-out infinite var(--ambient-motion-state, running);
+    @supports (animation-timeline: scroll()) {
+      animation: scroll-drift linear both;
+      animation-timeline: scroll();
+      animation-range: 0 100vh;
+    }
   }
 }
 
-@utility theme-split-line {
-  translate: 50% 0;
+/* Drawings: every shade is mixed from the preset's own tokens, so they follow it into both themes. */
 
-  @media (prefers-reduced-motion: no-preference) {
-    animation: split-line 8s ease-in-out infinite var(--ambient-motion-state, running);
+/* The soft light behind a drawing. */
+@utility scene-backdrop {
+  background-color: color-mix(in oklab, var(--color-muted) 30%, transparent);
+  background-image: radial-gradient(
+    ellipse at center,
+    color-mix(in oklab, var(--color-primary) 7%, transparent),
+    transparent 72%
+  );
+}
+
+@utility scene-glow {
+  background-image: radial-gradient(
+    circle at center,
+    color-mix(in oklab, var(--color-primary) 10%, transparent),
+    transparent 70%
+  );
+}
+
+/* The primary colour as ink: a dark theme lightens it, so thin lines and small text stay readable. */
+@utility scene-ink {
+  color: var(--color-primary);
+
+  @variant dark {
+    color: color-mix(in oklab, var(--color-primary) 68%, var(--color-foreground));
   }
+}
+
+/* A card with a breath of the primary colour in it. */
+@utility scene-tint {
+  background-color: color-mix(in oklab, var(--color-primary) 6%, var(--color-card));
+}
+
+@utility scene-lift {
+  box-shadow: 0 12px 30px -14px color-mix(in oklab, var(--color-primary) 30%, transparent);
+
+  @variant dark {
+    box-shadow: 0 12px 30px -14px color-mix(in oklab, var(--color-background) 80%, transparent);
+  }
+}
+
+/* The same lift for a shape that is not a box, such as a torn receipt. */
+@utility scene-drop {
+  filter: drop-shadow(0 12px 16px color-mix(in oklab, var(--color-primary) 16%, transparent));
+
+  @variant dark {
+    filter: drop-shadow(0 12px 16px color-mix(in oklab, var(--color-background) 80%, transparent));
+  }
+}
+
+/* A small object with weight: a lit top, a hairline edge and a soft shadow far below it. */
+@utility scene-paper {
+  background-color: var(--color-card);
+  background-image: linear-gradient(
+    transparent,
+    color-mix(in oklab, var(--color-foreground) 5%, transparent)
+  );
+  box-shadow:
+    0 0 0 1px color-mix(in oklab, var(--color-foreground) 7%, transparent),
+    0 4px 8px -2px color-mix(in oklab, var(--color-foreground) 7%, transparent),
+    0 14px 24px -8px color-mix(in oklab, var(--color-foreground) 14%, transparent);
+
+  @variant dark {
+    background-image: linear-gradient(
+      color-mix(in oklab, var(--color-foreground) 12%, transparent),
+      transparent
+    );
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-foreground) 14%, transparent),
+      0 0 0 1px color-mix(in oklab, var(--color-foreground) 10%, transparent),
+      0 14px 28px -8px var(--color-background);
+  }
+}
+
+/* The same object in the primary colour. */
+@utility scene-solid {
+  color: var(--color-primary-foreground);
+  background-color: var(--color-primary);
+  background-image: linear-gradient(
+    color-mix(in oklab, var(--color-primary-foreground) 16%, transparent),
+    transparent
+  );
+  box-shadow:
+    inset 0 1px 0 color-mix(in oklab, var(--color-primary-foreground) 28%, transparent),
+    0 12px 22px -8px color-mix(in oklab, var(--color-primary) 45%, transparent);
+
+  @variant dark {
+    box-shadow:
+      inset 0 1px 0 color-mix(in oklab, var(--color-primary-foreground) 10%, transparent),
+      0 12px 22px -8px var(--color-background);
+  }
+}
+
+/* The middle of a drawing that other things connect to. */
+@utility scene-hub {
+  box-shadow:
+    0 0 0 4px var(--color-card),
+    0 0 24px 4px color-mix(in oklab, var(--color-primary) 30%, transparent);
 }

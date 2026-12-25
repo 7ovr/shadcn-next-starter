@@ -1,49 +1,81 @@
 import { siteConfig } from '@/config/site'
 
-// external marks a link that leaves the starter for the rest of 7Ovr, where a reader might not expect it.
-export type NavLink = { label: string; href: string; external?: boolean }
+export type NavLink = { label: string; href: string }
 
-// The one action the header offers, beside the menu on phones.
-export const headerAction = { label: 'Get The Starter', href: siteConfig.links.repository }
+export type ProductScene = 'boards' | 'approvals' | 'changes' | 'integrations'
 
-export const headerNav: NavLink[] = [
-  { label: 'Features', href: '/#features' },
-  { label: 'How It Works', href: '/#how-it-works' },
-  { label: 'Coding Agents', href: '/#agents' },
-  { label: 'Vite Starter', href: '/#vite-starter' },
-  { label: 'Questions & Answers', href: '/#faq' },
+export type ProductLink = NavLink & { scene: ProductScene; description: string }
+
+// The header's Product menu, each row with its own small drawing.
+export const productLinks: ProductLink[] = [
+  {
+    scene: 'boards',
+    label: 'Project Boards',
+    description: 'What is done, **what is next**',
+    href: '/#how-it-works',
+  },
+  {
+    scene: 'approvals',
+    label: 'Client Approvals',
+    description: 'Signed off **from a phone**',
+    href: '/#client-access',
+  },
+  {
+    scene: 'changes',
+    label: 'Change Requests',
+    description: 'Priced **before work starts**',
+    href: '/#features',
+  },
+  {
+    scene: 'integrations',
+    label: 'Integrations',
+    description: 'GitHub, Slack, Linear **and five more**',
+    href: '/#integrations',
+  },
 ]
 
-// The menu adds Home, which the logo covers on wider screens.
-export const mobileNav: NavLink[] = [{ label: 'Home', href: '/' }, ...headerNav]
+export const headerNav: NavLink[] = [
+  { label: 'Customers', href: '/#customers' },
+  { label: 'Pricing', href: '/#pricing' },
+  { label: 'Questions', href: '/#faq' },
+]
+
+export const headerAction: NavLink = { label: 'Get Started', href: siteConfig.links.app }
+
+export const signIn: NavLink | null = siteConfig.links.signIn
+  ? { label: 'Sign In', href: siteConfig.links.signIn }
+  : null
 
 export const footerColumns: { title: string; links: NavLink[] }[] = [
   {
-    title: 'Starter',
+    title: 'Product',
     links: [
-      { label: 'Source', href: siteConfig.links.repository },
-      { label: 'Use This Template', href: siteConfig.links.template },
-      { label: 'Report An Issue', href: siteConfig.links.issues },
-      { label: 'Quick Start', href: siteConfig.links.quickStart },
-      { label: 'Changelog', href: siteConfig.links.changelog, external: true },
+      { label: 'How It Works', href: '/#how-it-works' },
+      { label: 'Features', href: '/#features' },
+      { label: 'Client Access', href: '/#client-access' },
+      { label: 'Integrations', href: '/#integrations' },
     ],
   },
   {
-    title: '7Ovr',
+    title: 'Plans',
     links: [
-      { label: 'Blocks', href: siteConfig.links.blocks },
-      { label: 'Templates', href: siteConfig.links.templates },
-      { label: 'Pro', href: siteConfig.links.pro },
-      { label: 'Vite Starter', href: siteConfig.links.appStarter },
+      { label: 'Compare Plans', href: '/#pricing' },
+      { label: 'Start For Free', href: siteConfig.links.app },
+      { label: 'Talk To Sales', href: siteConfig.links.sales },
     ],
   },
   {
-    title: 'Community',
+    title: 'Support',
     links: [
-      { label: 'X', href: siteConfig.links.x },
-      { label: 'Email', href: siteConfig.links.email },
+      { label: 'Questions', href: '/#faq' },
+      { label: 'Customers', href: '/#customers' },
+      { label: 'Email Us', href: siteConfig.links.email },
     ],
   },
 ]
 
-export const footerNote = { credit: 'Built by', license: 'MIT licensed' }
+export const footer = {
+  description:
+    'Run every client project on one board, and see **what is built, approved and paid**.',
+  legal: `© 2026 ${siteConfig.company}. All rights reserved.`,
+}

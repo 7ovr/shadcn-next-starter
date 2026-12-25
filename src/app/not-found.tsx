@@ -14,12 +14,16 @@ export const metadata = {
 
 export default function NotFound() {
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-24 sm:px-6 sm:py-32">
-      <h1 className="font-heading text-4xl font-bold tracking-tight">{notFound.title}</h1>
-      <p className="max-w-xl text-lg text-pretty text-muted-foreground">{notFound.description}</p>
-      <ButtonLink href={notFound.action.href} size="lg">
-        {notFound.action.label}
-      </ButtonLink>
+    <section className="px-4 py-24 sm:px-6 sm:py-32">
+      <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5">
+        <h1 className="font-heading text-4xl font-semibold tracking-tight sm:text-5xl">
+          {notFound.title}
+        </h1>
+        <p className="max-w-xl text-lg text-pretty text-muted-foreground">{notFound.description}</p>
+        <ButtonLink href={notFound.action.href} size="lg">
+          {notFound.action.label}
+        </ButtonLink>
+      </div>
     </section>
   )
 }

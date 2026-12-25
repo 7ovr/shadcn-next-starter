@@ -26,9 +26,9 @@ export function createMetadata({
     description,
     applicationName: siteConfig.name,
     keywords: [...siteConfig.keywords],
-    authors: [{ name: siteConfig.author.name, url: siteConfig.author.url }],
-    creator: siteConfig.author.name,
-    publisher: siteConfig.author.name,
+    authors: [{ name: siteConfig.company }],
+    creator: siteConfig.company,
+    publisher: siteConfig.company,
     alternates: { canonical: noIndex ? null : path },
     openGraph: {
       type: 'website',
@@ -41,8 +41,6 @@ export function createMetadata({
     },
     twitter: {
       card: 'summary_large_image',
-      site: siteConfig.xHandle,
-      creator: siteConfig.xHandle,
       title: fullTitle,
       description,
     },

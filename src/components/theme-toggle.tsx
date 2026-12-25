@@ -32,7 +32,9 @@ export function FooterThemeToggle() {
       <MoonIcon data-icon="inline-start" aria-hidden="true" className="dark:hidden" />
       Toggle Theme
       {/* aria-keyshortcuts already announces the key, so the hint stays out of the button's name. */}
-      <Kbd aria-hidden="true">D</Kbd>
+      <span className="contents pointer-coarse:hidden">
+        <Kbd aria-hidden="true">D</Kbd>
+      </span>
     </Button>
   )
 }
