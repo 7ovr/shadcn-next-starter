@@ -21,6 +21,7 @@ A finished landing page for Malham, a made-up product. Clone it, change the word
 </p>
 
 <p>
+  <a href="https://nextjs.7ovr.com"><strong>Live Demo</strong></a> ·
   <a href="#quick-start"><strong>Quick Start</strong></a> ·
   <a href="#whats-inside"><strong>What's Inside</strong></a> ·
   <a href="#seo"><strong>SEO</strong></a> ·
@@ -264,7 +265,7 @@ pnpm exec shadcn add @7ovr-pro/<name>
 
 Four skills are vendored into `.claude/skills/` for Claude Code and `.agents/skills/` for everything else: `vercel-react-best-practices`, `vercel-composition-patterns`, `shadcn` and `improve`. They are pinned in `skills-lock.json`.
 
-Building an app rather than a landing page? The [7Ovr Vite Starter](https://starter.7ovr.com) puts the same stack in a Vite app with TanStack.
+Building an app rather than a landing page? The [7Ovr Vite Starter](https://7ovr.com/starters/vite) puts the same stack in a Vite app with TanStack.
 
 ## Environment variables
 
