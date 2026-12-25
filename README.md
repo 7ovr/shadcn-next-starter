@@ -196,21 +196,21 @@ Only production is indexed: Vercel's production deploys, or any host that sets `
 
 Every promise has a check that fails the build or CI when it breaks.
 
-| Promise                                                                              | Checked by                                           |
-| ------------------------------------------------------------------------------------ | ---------------------------------------------------- |
-| Every route is prerendered at build time                                             | `dynamic = 'error'` in `src/app/layout.tsx`          |
-| The head is complete: title, description, canonical, Open Graph, Twitter and robots  | `e2e/seo.spec.ts`, `src/lib/metadata.test.ts`        |
-| The JSON-LD matches what the page shows                                              | `e2e/seo.spec.ts`, `src/lib/structured-data.test.ts` |
-| Every section and every FAQ answer is readable without JavaScript                    | `e2e/no-javascript.spec.ts`                          |
-| One h1, no skipped heading level, landmarks and a skip link                          | `e2e/seo.spec.ts`                                    |
-| `robots.txt` lets crawlers in, and the sitemap lists exactly the pages there are     | `e2e/seo.spec.ts`                                    |
-| The share image is 1200x630 and the icons are served at their sizes                  | `e2e/seo.spec.ts`                                    |
-| A missing page is a real 404, with noindex and no canonical                          | `e2e/seo.spec.ts`                                    |
-| Preview deploys send `noindex` in the page and in a header                           | `pnpm test:e2e:preview`, `src/lib/headers.test.ts`   |
-| Canonicals point at the deploy's own domain, never at localhost                      | `src/lib/site-url.test.ts`                           |
-| Every response carries the security headers and a static CSP                         | `e2e/seo.spec.ts`, `src/lib/headers.test.ts`         |
-| The page hydrates without errors, with and without reduced motion                    | `e2e/interactions.spec.ts`                           |
-| At least 90 for performance, 95 for accessibility and best practices and 100 for SEO | `lighthouserc.json`                                  |
+| Promise                                                                             | Checked by                                           |
+| ----------------------------------------------------------------------------------- | ---------------------------------------------------- |
+| Every route is prerendered at build time                                            | `dynamic = 'error'` in `src/app/layout.tsx`          |
+| The head is complete: title, description, canonical, Open Graph, Twitter and robots | `e2e/seo.spec.ts`, `src/lib/metadata.test.ts`        |
+| The JSON-LD matches what the page shows                                             | `e2e/seo.spec.ts`, `src/lib/structured-data.test.ts` |
+| Every section and every FAQ answer is readable without JavaScript                   | `e2e/no-javascript.spec.ts`                          |
+| One h1, no skipped heading level, landmarks and a skip link                         | `e2e/seo.spec.ts`                                    |
+| `robots.txt` lets crawlers in, and the sitemap lists exactly the pages there are    | `e2e/seo.spec.ts`                                    |
+| The share image is 1200x630 and the icons are served at their sizes                 | `e2e/seo.spec.ts`                                    |
+| A missing page is a real 404, with noindex and no canonical                         | `e2e/seo.spec.ts`                                    |
+| Preview deploys send `noindex` in the page and in a header                          | `pnpm test:e2e:preview`, `src/lib/headers.test.ts`   |
+| Canonicals point at the deploy's own domain, never at localhost                     | `src/lib/site-url.test.ts`                           |
+| Every response carries the security headers and a static CSP                        | `e2e/seo.spec.ts`, `src/lib/headers.test.ts`         |
+| The page hydrates without errors, with and without reduced motion                   | `e2e/interactions.spec.ts`                           |
+| 100 for performance, accessibility, best practices and SEO                          | `lighthouserc.json`                                  |
 
 ## Tests
 
@@ -218,7 +218,7 @@ Every promise has a check that fails the build or CI when it breaks.
 
 **End to end.** Playwright builds the site and checks what a visitor and a crawler get: the head, the JSON-LD against the page, one h1 and the landmarks, every section and FAQ answer with JavaScript off, the 404, `robots.txt`, the sitemap, the icons and share image, the security headers, and no hydration errors with or without reduced motion. `pnpm test:e2e` checks a production build and `pnpm test:e2e:preview` a preview one, which must stay out of search. The first time, install the browser with `pnpm exec playwright install chromium`.
 
-**Lighthouse.** `pnpm lighthouse` builds for production and runs Lighthouse three times with the desktop preset. The median run must score at least 90 for performance, 95 for accessibility and best practices, and 100 for SEO, with LCP under 2.5 s, CLS under 0.1 and Total Blocking Time under 200 ms. It needs Chrome installed, and writes its reports to `.lighthouseci/`.
+**Lighthouse.** `pnpm lighthouse` builds for production and runs Lighthouse three times with the desktop preset. The median run must score 100 for performance, accessibility, best practices and SEO, with LCP under 2.5 s, CLS under 0.1 and Total Blocking Time under 200 ms. If your own page needs more room, lower the limits in `lighthouserc.json`. It needs Chrome installed, and writes its reports to `.lighthouseci/`.
 
 ## Theme
 

@@ -94,7 +94,7 @@ How to write code in this repository: conventions, patterns and constraints. Set
 - `src/test/setup.ts` stubs the browser APIs jsdom lacks. Add to it when a component needs another one.
 - `src/content/content.test.ts` enforces the copy rules: no em or en dashes, Title Case labels, and FAQ questions asked as sentences.
 - **Playwright checks the built site** from `e2e/`. `playwright.config.ts` builds the site and serves it as a production deploy for `pnpm test:e2e`, or as a preview for `pnpm test:e2e:preview`, and the specs read which from `E2E_PREVIEW`. They cover what a visitor and a crawler get: the head, the JSON-LD against the page, headings, landmarks and the skip link, the page with JavaScript off, the crawler files, the headers, hydration with and without reduced motion, the header's fit from a tablet up, and the interactive islands. A new page or section adds its checks there, and a new header link must still fit beside the logo and the action at `lg`, where the links appear.
-- **Lighthouse budgets** live in `lighthouserc.json`: the desktop preset, the median of three runs, at least 90 for performance, 95 for accessibility and best practices and 100 for SEO, with LCP under 2.5 s, CLS under 0.1 and TBT under 200 ms. When a budget fails, fix the page rather than the budget.
+- **Lighthouse budgets** live in `lighthouserc.json`: the desktop preset, the median of three runs, 100 for performance, accessibility, best practices and SEO, with LCP under 2.5 s, CLS under 0.1 and TBT under 200 ms. When a budget fails, fix the page rather than the budget.
 
 ## Skills
 

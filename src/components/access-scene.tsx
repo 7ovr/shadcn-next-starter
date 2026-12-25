@@ -52,7 +52,8 @@ function Member({ person }: { person: Person }) {
     <div className="flex flex-col items-center">
       <PersonPhoto person={person} className="size-12 rounded-full" />
       <span className="mt-1.5 font-semibold">{person.name.split(' ')[0]}</span>
-      <span className="text-xs text-muted-foreground">{person.role}</span>
+      {/* text-muted-foreground is too faint on the tinted band. */}
+      <span className="text-xs text-foreground/70">{person.role}</span>
     </div>
   )
 }
